@@ -696,24 +696,34 @@ class AmityPostComposerPage extends NewBasePage {
               .create(),
     );
 
+    // AmityToast ignores a short toast while the loading one is visible, so
+    // dismiss it first and show the result a moment later, as _onPostSuccess does.
+    final toasts = context.read<AmityToastBloc>();
+    void showAfterLoading(String message, AmityToastIcon icon) {
+      toasts.add(AmityToastDismiss());
+      Future.delayed(const Duration(milliseconds: 500), () {
+        toasts.add(AmityToastShort(message: message, icon: icon));
+      });
+    }
+
     AmityUIKit4Manager.behavior.scheduledPostBehavior.schedulePost!(post)
         .then((_) {
+      showAfterLoading(
+        l10n.post_schedule_success(formatPostScheduleTime(at)),
+        AmityToastIcon.success,
+      );
       if (!context.mounted) return;
-      context.read<AmityToastBloc>().add(AmityToastShort(
-          message: l10n.post_schedule_success(formatPostScheduleTime(at)),
-          icon: AmityToastIcon.success));
       Navigator.pop(context);
       onPopRequested?.call(true);
     }).onError((error, stackTrace) {
       // Re-enable button on error to allow retry
       isPosting = false;
-      if (!context.mounted) return;
-      _showToast(
-          context,
-          error is AmityScheduledPostException
-              ? error.message
-              : l10n.post_schedule_failed,
-          AmityToastIcon.warning);
+      showAfterLoading(
+        error is AmityScheduledPostException
+            ? error.message
+            : l10n.post_schedule_failed,
+        AmityToastIcon.warning,
+      );
     });
   }
 

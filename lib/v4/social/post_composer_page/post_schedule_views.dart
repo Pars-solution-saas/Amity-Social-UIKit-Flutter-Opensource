@@ -205,124 +205,131 @@ class _PostScheduleSheetState extends State<_PostScheduleSheet> {
     return SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Center(
-              child: Container(
-                width: 36,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: theme.baseColorShade3,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              l10n.post_schedule_title,
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
-                color: theme.baseColor,
-              ),
-            ),
-            const SizedBox(height: 16),
-            SegmentedButton<bool>(
-              segments: [
-                ButtonSegment(
-                  value: false,
-                  label: Semantics(
-                    identifier: 'post_schedule_option_now',
-                    child: Text(l10n.post_schedule_publish_now),
+        child: AnimatedSize(
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeInOut,
+          alignment: Alignment.topCenter,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: Container(
+                  width: 36,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: theme.baseColorShade3,
+                    borderRadius: BorderRadius.circular(2),
                   ),
                 ),
-                ButtonSegment(
-                  value: true,
-                  icon: const Icon(Icons.schedule, size: 18),
-                  label: Semantics(
-                    identifier: 'post_schedule_option_later',
-                    child: Text(l10n.post_schedule_later),
-                  ),
-                ),
-              ],
-              selected: {_scheduled},
-              showSelectedIcon: false,
-              onSelectionChanged: (value) =>
-                  setState(() => _scheduled = value.first),
-            ),
-            if (_scheduled) ...[
-              const SizedBox(height: 8),
-              CalendarDatePicker(
-                initialDate: _date.isBefore(DateUtils.dateOnly(window.earliest))
-                    ? DateUtils.dateOnly(window.earliest)
-                    : _date,
-                firstDate: DateUtils.dateOnly(window.earliest),
-                lastDate: window.latest,
-                onDateChanged: (date) => setState(() => _date = date),
               ),
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      l10n.post_schedule_time,
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: theme.baseColor,
-                      ),
+              const SizedBox(height: 16),
+              Text(
+                l10n.post_schedule_title,
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w700,
+                  color: theme.baseColor,
+                ),
+              ),
+              const SizedBox(height: 16),
+              SegmentedButton<bool>(
+                segments: [
+                  ButtonSegment(
+                    value: false,
+                    label: Semantics(
+                      identifier: 'post_schedule_option_now',
+                      child: Text(l10n.post_schedule_publish_now),
                     ),
                   ),
-                  Semantics(
-                    identifier: 'post_schedule_time',
-                    button: true,
-                    child: OutlinedButton(
-                      onPressed: _pickTime,
-                      child: Text(
-                        MaterialLocalizations.of(context).formatTimeOfDay(
-                          _time,
-                          alwaysUse24HourFormat: true,
-                        ),
-                        style: TextStyle(fontSize: 18, color: theme.baseColor),
-                      ),
+                  ButtonSegment(
+                    value: true,
+                    icon: const Icon(Icons.schedule, size: 18),
+                    label: Semantics(
+                      identifier: 'post_schedule_option_later',
+                      child: Text(l10n.post_schedule_later),
                     ),
                   ),
                 ],
+                selected: {_scheduled},
+                showSelectedIcon: false,
+                onSelectionChanged: (value) =>
+                    setState(() => _scheduled = value.first),
               ),
-              const SizedBox(height: 12),
-              Text(
-                problem ?? l10n.post_schedule_hidden_hint,
-                style: TextStyle(
-                  fontSize: 13,
-                  color: problem == null
-                      ? theme.baseColorShade1
-                      : theme.alertColor,
+              if (_scheduled) ...[
+                const SizedBox(height: 8),
+                CalendarDatePicker(
+                  initialDate:
+                      _date.isBefore(DateUtils.dateOnly(window.earliest))
+                          ? DateUtils.dateOnly(window.earliest)
+                          : _date,
+                  firstDate: DateUtils.dateOnly(window.earliest),
+                  lastDate: window.latest,
+                  onDateChanged: (date) => setState(() => _date = date),
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        l10n.post_schedule_time,
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: theme.baseColor,
+                        ),
+                      ),
+                    ),
+                    Semantics(
+                      identifier: 'post_schedule_time',
+                      button: true,
+                      child: OutlinedButton(
+                        onPressed: _pickTime,
+                        child: Text(
+                          MaterialLocalizations.of(context).formatTimeOfDay(
+                            _time,
+                            alwaysUse24HourFormat: true,
+                          ),
+                          style:
+                              TextStyle(fontSize: 18, color: theme.baseColor),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  problem ?? l10n.post_schedule_hidden_hint,
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: problem == null
+                        ? theme.baseColorShade1
+                        : theme.alertColor,
+                  ),
+                ),
+              ],
+              const SizedBox(height: 16),
+              Semantics(
+                identifier: 'post_schedule_done',
+                button: true,
+                child: FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: theme.primaryColor,
+                    minimumSize: const Size.fromHeight(44),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                  ),
+                  onPressed: problem == null
+                      ? () => Navigator.pop<PostScheduleChoice>(
+                            context,
+                            PostScheduleChoice(_scheduled ? _chosen : null),
+                          )
+                      : null,
+                  child: Text(l10n.general_done),
                 ),
               ),
             ],
-            const SizedBox(height: 16),
-            Semantics(
-              identifier: 'post_schedule_done',
-              button: true,
-              child: FilledButton(
-                style: FilledButton.styleFrom(
-                  backgroundColor: theme.primaryColor,
-                  minimumSize: const Size.fromHeight(44),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                ),
-                onPressed: problem == null
-                    ? () => Navigator.pop<PostScheduleChoice>(
-                          context,
-                          PostScheduleChoice(_scheduled ? _chosen : null),
-                        )
-                    : null,
-                child: Text(l10n.general_done),
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
