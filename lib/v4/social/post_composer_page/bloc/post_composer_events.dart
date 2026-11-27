@@ -59,6 +59,16 @@ class PostComposerScheduleChangedEvent extends PostComposerEvent {
   List<Object> get props => [if (scheduledAt != null) scheduledAt!];
 }
 
+/// A scheduled post's existing files, shown as already uploaded.
+class PostComposerScheduledFilesEvent extends PostComposerEvent {
+  final List<AmityScheduledPostAttachment> attachments;
+
+  const PostComposerScheduledFilesEvent({required this.attachments});
+
+  @override
+  List<Object> get props => [attachments];
+}
+
 class PostComposerDeleteFileEvent extends PostComposerEvent {
   final String filePath;
 

@@ -38,6 +38,9 @@ extension PostComposerView on AmityPostComposerPage {
   }
 
   String getPageTitle(BuildContext context) {
+    if (options.scheduledPost != null) {
+      return context.l10n.scheduled_posts_edit_title;
+    }
     if (options.mode == AmityPostComposerMode.edit) {
       return context.l10n.post_edit;
     } else if (options.targetType == AmityPostTargetType.USER) {
@@ -275,11 +278,16 @@ extension PostComposerView on AmityPostComposerPage {
                   context.read<PostComposerBloc>().add(
                         PostComposerDeleteFileEvent(filePath: file.key),
                       );
-                  if (selectedMediaType == FileType.image) {
+                  // Only edits of published posts have existing files here.
+                  if (selectedMediaType == FileType.image &&
+                      index < existingImages.length) {
                     existingImages.removeAt(index);
-                  } else if (selectedMediaType == FileType.video) {
+                  } else if (selectedMediaType == FileType.video &&
+                      index < existingVideos.length) {
                     existingVideos.removeAt(index);
-                    existingVideoObjects.removeAt(index);
+                    if (index < existingVideoObjects.length) {
+                      existingVideoObjects.removeAt(index);
+                    }
                   }
                 },
                 child: ClipRRect(

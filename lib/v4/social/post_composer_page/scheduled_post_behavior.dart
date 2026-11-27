@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 /// Scheduled community posts. Social+ has no SDK method for them, so the host
 /// app stores them through its own backend by filling in these functions.
 /// Without [schedulePost] the composer shows no schedule option.
@@ -18,6 +20,11 @@ class AmityScheduledPostBehavior {
   Future<void> Function(String id)? deleteScheduledPost;
 
   bool get isEnabled => schedulePost != null;
+
+  /// Bumped after a post is scheduled, edited or deleted, so open lists reload.
+  final ValueNotifier<int> changes = ValueNotifier(0);
+
+  void notifyChanged() => changes.value++;
 
   /// Earliest and latest time a post can be scheduled for.
   static const minimumLead = Duration(minutes: 5);
@@ -82,6 +89,8 @@ class AmityScheduledPost {
     this.title,
     this.text,
     this.attachments = const [],
+    this.mentionUserIds = const [],
+    this.mentionMetadata,
   });
 
   final String id;
@@ -92,6 +101,19 @@ class AmityScheduledPost {
   final String? title;
   final String? text;
   final List<AmityScheduledPostAttachment> attachments;
+  final List<String> mentionUserIds;
+  final Map<String, dynamic>? mentionMetadata;
+
+  /// The same content, to be published at [at].
+  AmityScheduledPostDraft draftAt(DateTime at) => AmityScheduledPostDraft(
+        communityId: communityId,
+        scheduledAt: at,
+        title: title,
+        text: text,
+        attachments: attachments,
+        mentionUserIds: mentionUserIds,
+        mentionMetadata: mentionMetadata,
+      );
 }
 
 /// Thrown by the host when a scheduled-post call fails; [message] is shown

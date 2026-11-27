@@ -769,6 +769,106 @@
   "@post_schedule_failed": {
     "description": "Toast when scheduling a post fails"
   },
+  "scheduled_posts_title": "Publicaciones programadas",
+  "@scheduled_posts_title": {
+    "description": "Title of the scheduled posts page"
+  },
+  "scheduled_posts_banner_title": "{count, plural, =1{1 publicación programada} other{{count} publicaciones programadas}}",
+  "@scheduled_posts_banner_title": {
+    "description": "Community page banner with the user's scheduled posts",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scheduled_posts_banner_failed": "{count, plural, =1{1 no se pudo publicar} other{{count} no se pudieron publicar}}",
+  "@scheduled_posts_banner_failed": {
+    "description": "Banner line for failed scheduled posts",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scheduled_posts_needs_attention": "Requiere atención",
+  "@scheduled_posts_needs_attention": {
+    "description": "Section title for failed scheduled posts"
+  },
+  "scheduled_posts_upcoming": "Próximas",
+  "@scheduled_posts_upcoming": {
+    "description": "Section title for waiting scheduled posts"
+  },
+  "scheduled_posts_status_waiting": "Programada",
+  "@scheduled_posts_status_waiting": {
+    "description": "Badge on a waiting scheduled post"
+  },
+  "scheduled_posts_status_failed": "Fallida",
+  "@scheduled_posts_status_failed": {
+    "description": "Badge on a failed scheduled post"
+  },
+  "scheduled_posts_failed_hint": "No se pudo publicar esta publicación.",
+  "@scheduled_posts_failed_hint": {
+    "description": "Shown on a failed scheduled post"
+  },
+  "scheduled_posts_empty": "No hay publicaciones programadas",
+  "@scheduled_posts_empty": {
+    "description": "Empty scheduled posts list"
+  },
+  "scheduled_posts_load_failed": "No se pudieron cargar las publicaciones programadas.",
+  "@scheduled_posts_load_failed": {
+    "description": "Scheduled posts list failed to load"
+  },
+  "scheduled_posts_retry": "Intentar de nuevo",
+  "@scheduled_posts_retry": {
+    "description": "Retry loading the scheduled posts list"
+  },
+  "scheduled_posts_delete_title": "¿Eliminar la publicación programada?",
+  "@scheduled_posts_delete_title": {
+    "description": "Delete confirmation title"
+  },
+  "scheduled_posts_delete_message": "La publicación no se publicará. Esta acción no se puede deshacer.",
+  "@scheduled_posts_delete_message": {
+    "description": "Delete confirmation message"
+  },
+  "scheduled_posts_deleted": "Publicación programada eliminada",
+  "@scheduled_posts_deleted": {
+    "description": "Toast after deleting a scheduled post"
+  },
+  "scheduled_posts_delete_failed": "No se pudo eliminar la publicación. Inténtalo de nuevo.",
+  "@scheduled_posts_delete_failed": {
+    "description": "Toast when deleting a scheduled post fails"
+  },
+  "scheduled_posts_change_time": "Cambiar hora",
+  "@scheduled_posts_change_time": {
+    "description": "Action on a waiting scheduled post"
+  },
+  "scheduled_posts_schedule_again": "Programar de nuevo",
+  "@scheduled_posts_schedule_again": {
+    "description": "Action on a failed scheduled post"
+  },
+  "scheduled_posts_rescheduled": "Reprogramada para {time}",
+  "@scheduled_posts_rescheduled": {
+    "description": "Toast after changing a scheduled post's time",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "Tue 1 Dec 2026 · 07:30"
+      }
+    }
+  },
+  "scheduled_posts_reschedule_failed": "No se pudo cambiar la hora. Inténtalo de nuevo.",
+  "@scheduled_posts_reschedule_failed": {
+    "description": "Toast when changing a scheduled post's time fails"
+  },
+  "scheduled_posts_edit_title": "Editar publicación programada",
+  "@scheduled_posts_edit_title": {
+    "description": "Composer title when editing a scheduled post"
+  },
+  "scheduled_posts_updated": "Publicación programada actualizada",
+  "@scheduled_posts_updated": {
+    "description": "Toast after editing a scheduled post"
+  },
   "general_posting": "Publicando",
   "@general_posting": {
     "description": "Label for posting states"

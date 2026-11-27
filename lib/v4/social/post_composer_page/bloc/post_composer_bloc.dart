@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:amity_sdk/amity_sdk.dart';
 import 'package:amity_uikit_beta_service/v4/social/post_composer_page/post_composer_model.dart';
+import 'package:amity_uikit_beta_service/v4/social/post_composer_page/scheduled_post_behavior.dart';
 import 'package:equatable/equatable.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -102,6 +103,22 @@ class PostComposerBloc extends Bloc<PostComposerEvent, PostComposerState> {
 
     on<PostComposerScheduleChangedEvent>((event, emit) {
       emit(PostComposerScheduleState(scheduledAt: event.scheduledAt));
+    });
+
+    on<PostComposerScheduledFilesEvent>((event, emit) {
+      for (final attachment in event.attachments) {
+        final isVideo =
+            attachment.type == AmityScheduledPostAttachmentType.video;
+        files['$amityScheduledFileKeyPrefix${attachment.fileId}'] =
+            AmityFileInfoWithUploadStatus()
+              ..addFile(
+                  type: isVideo ? FileType.video : FileType.image,
+                  // A video URL is not an image, so videos show no preview.
+                  url: isVideo ? null : attachment.url,
+                  progress: 100,
+                  isUploaded: true);
+      }
+      emit(PostComposerSelectedFiles(selectedFiles: Map.of(files)));
     });
 
     on<PostComposerSelectImagesEvent>((event, emit) async {

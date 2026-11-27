@@ -1179,6 +1179,132 @@ abstract class AppLocalizations {
   /// **'Couldn\'t schedule the post. Please try again.'**
   String get post_schedule_failed;
 
+  /// Title of the scheduled posts page
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled posts'**
+  String get scheduled_posts_title;
+
+  /// Community page banner with the user's scheduled posts
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 scheduled post} other{{count} scheduled posts}}'**
+  String scheduled_posts_banner_title(int count);
+
+  /// Banner line for failed scheduled posts
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 couldn\'t be published} other{{count} couldn\'t be published}}'**
+  String scheduled_posts_banner_failed(int count);
+
+  /// Section title for failed scheduled posts
+  ///
+  /// In en, this message translates to:
+  /// **'Needs attention'**
+  String get scheduled_posts_needs_attention;
+
+  /// Section title for waiting scheduled posts
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get scheduled_posts_upcoming;
+
+  /// Badge on a waiting scheduled post
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled'**
+  String get scheduled_posts_status_waiting;
+
+  /// Badge on a failed scheduled post
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get scheduled_posts_status_failed;
+
+  /// Shown on a failed scheduled post
+  ///
+  /// In en, this message translates to:
+  /// **'This post couldn\'t be published.'**
+  String get scheduled_posts_failed_hint;
+
+  /// Empty scheduled posts list
+  ///
+  /// In en, this message translates to:
+  /// **'No scheduled posts'**
+  String get scheduled_posts_empty;
+
+  /// Scheduled posts list failed to load
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load scheduled posts.'**
+  String get scheduled_posts_load_failed;
+
+  /// Retry loading the scheduled posts list
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get scheduled_posts_retry;
+
+  /// Delete confirmation title
+  ///
+  /// In en, this message translates to:
+  /// **'Delete scheduled post?'**
+  String get scheduled_posts_delete_title;
+
+  /// Delete confirmation message
+  ///
+  /// In en, this message translates to:
+  /// **'The post won\'t be published. This can\'t be undone.'**
+  String get scheduled_posts_delete_message;
+
+  /// Toast after deleting a scheduled post
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled post deleted'**
+  String get scheduled_posts_deleted;
+
+  /// Toast when deleting a scheduled post fails
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete the post. Please try again.'**
+  String get scheduled_posts_delete_failed;
+
+  /// Action on a waiting scheduled post
+  ///
+  /// In en, this message translates to:
+  /// **'Change time'**
+  String get scheduled_posts_change_time;
+
+  /// Action on a failed scheduled post
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule again'**
+  String get scheduled_posts_schedule_again;
+
+  /// Toast after changing a scheduled post's time
+  ///
+  /// In en, this message translates to:
+  /// **'Rescheduled for {time}'**
+  String scheduled_posts_rescheduled(String time);
+
+  /// Toast when changing a scheduled post's time fails
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t change the time. Please try again.'**
+  String get scheduled_posts_reschedule_failed;
+
+  /// Composer title when editing a scheduled post
+  ///
+  /// In en, this message translates to:
+  /// **'Edit scheduled post'**
+  String get scheduled_posts_edit_title;
+
+  /// Toast after editing a scheduled post
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled post updated'**
+  String get scheduled_posts_updated;
+
   /// Label for comments button
   ///
   /// In en, this message translates to:

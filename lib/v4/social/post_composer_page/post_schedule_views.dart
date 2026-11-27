@@ -127,6 +127,7 @@ Future<PostScheduleChoice?> showPostScheduleSheet(
   BuildContext context, {
   required AmityThemeColor theme,
   DateTime? current,
+  bool allowPublishNow = true,
 }) {
   return showModalBottomSheet<PostScheduleChoice>(
     context: context,
@@ -135,22 +136,33 @@ Future<PostScheduleChoice?> showPostScheduleSheet(
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
     ),
-    builder: (_) => _PostScheduleSheet(theme: theme, current: current),
+    builder: (_) => _PostScheduleSheet(
+      theme: theme,
+      current: current,
+      allowPublishNow: allowPublishNow,
+    ),
   );
 }
 
 class _PostScheduleSheet extends StatefulWidget {
-  const _PostScheduleSheet({required this.theme, this.current});
+  const _PostScheduleSheet({
+    required this.theme,
+    this.current,
+    this.allowPublishNow = true,
+  });
 
   final AmityThemeColor theme;
   final DateTime? current;
+
+  /// False when changing an existing scheduled post's time.
+  final bool allowPublishNow;
 
   @override
   State<_PostScheduleSheet> createState() => _PostScheduleSheetState();
 }
 
 class _PostScheduleSheetState extends State<_PostScheduleSheet> {
-  late bool _scheduled = widget.current != null;
+  late bool _scheduled = widget.current != null || !widget.allowPublishNow;
   late DateTime _date;
   late TimeOfDay _time;
 
@@ -232,30 +244,32 @@ class _PostScheduleSheetState extends State<_PostScheduleSheet> {
                   color: theme.baseColor,
                 ),
               ),
-              const SizedBox(height: 16),
-              SegmentedButton<bool>(
-                segments: [
-                  ButtonSegment(
-                    value: false,
-                    label: Semantics(
-                      identifier: 'post_schedule_option_now',
-                      child: Text(l10n.post_schedule_publish_now),
+              if (widget.allowPublishNow) ...[
+                const SizedBox(height: 16),
+                SegmentedButton<bool>(
+                  segments: [
+                    ButtonSegment(
+                      value: false,
+                      label: Semantics(
+                        identifier: 'post_schedule_option_now',
+                        child: Text(l10n.post_schedule_publish_now),
+                      ),
                     ),
-                  ),
-                  ButtonSegment(
-                    value: true,
-                    icon: const Icon(Icons.schedule, size: 18),
-                    label: Semantics(
-                      identifier: 'post_schedule_option_later',
-                      child: Text(l10n.post_schedule_later),
+                    ButtonSegment(
+                      value: true,
+                      icon: const Icon(Icons.schedule, size: 18),
+                      label: Semantics(
+                        identifier: 'post_schedule_option_later',
+                        child: Text(l10n.post_schedule_later),
+                      ),
                     ),
-                  ),
-                ],
-                selected: {_scheduled},
-                showSelectedIcon: false,
-                onSelectionChanged: (value) =>
-                    setState(() => _scheduled = value.first),
-              ),
+                  ],
+                  selected: {_scheduled},
+                  showSelectedIcon: false,
+                  onSelectionChanged: (value) =>
+                      setState(() => _scheduled = value.first),
+                ),
+              ],
               if (_scheduled) ...[
                 const SizedBox(height: 8),
                 CalendarDatePicker(

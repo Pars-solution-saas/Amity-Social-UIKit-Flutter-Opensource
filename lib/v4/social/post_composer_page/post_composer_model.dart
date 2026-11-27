@@ -4,6 +4,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:amity_sdk/amity_sdk.dart';
+import 'package:amity_uikit_beta_service/v4/social/post_composer_page/scheduled_post_behavior.dart';
 import 'package:file_picker/file_picker.dart';
 
 class AmityPostComposerOptions {
@@ -13,20 +14,37 @@ class AmityPostComposerOptions {
   final AmityPostTargetType? targetType;
   final AmityCommunity? community;
 
+  /// Set when editing a scheduled post (PSD-951).
+  final AmityScheduledPost? scheduledPost;
+
   AmityPostComposerOptions.editOptions({
     this.mode = AmityPostComposerMode.edit,
     required this.post,
   })  : targetId = null,
         targetType = null,
-        community = null;
+        community = null,
+        scheduledPost = null;
 
   AmityPostComposerOptions.createOptions({
     this.mode = AmityPostComposerMode.create,
     this.targetId,
     required this.targetType,
     this.community,
-  }) : post = null;
+  })  : post = null,
+        scheduledPost = null;
+
+  /// Edit a scheduled post's content and time; saving goes to the host.
+  AmityPostComposerOptions.scheduledEditOptions({
+    required AmityScheduledPost this.scheduledPost,
+  })  : mode = AmityPostComposerMode.create,
+        post = null,
+        targetId = scheduledPost.communityId,
+        targetType = AmityPostTargetType.COMMUNITY,
+        community = null;
 }
+
+/// Key prefix for a scheduled post's existing files in the composer's file map.
+const amityScheduledFileKeyPrefix = 'scheduled-post-file:';
 
 enum AmityPostComposerMode {
   create,

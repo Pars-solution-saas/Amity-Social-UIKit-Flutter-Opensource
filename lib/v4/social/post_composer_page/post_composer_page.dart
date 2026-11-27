@@ -50,6 +50,7 @@ class AmityPostComposerPage extends NewBasePage {
 
   /// When set, the post is scheduled through the host instead of published.
   DateTime? scheduledAt;
+  bool _scheduledPostPrefilled = false;
 
   AmityPostComposerPage({Key? key, required this.options, this.onPopRequested})
       : super(key: key, pageId: 'post_composer_page');
@@ -266,6 +267,31 @@ class AmityPostComposerPage extends NewBasePage {
     );
   }
 
+  /// Editing a scheduled post: its text, mentions, time and files.
+  void _prefillScheduledPost(BuildContext context) {
+    final scheduled = options.scheduledPost;
+    if (scheduled == null || _scheduledPostPrefilled) return;
+    _scheduledPostPrefilled = true;
+
+    final metadata = scheduled.mentionMetadata;
+    textController.populate(
+      scheduled.text ?? '',
+      // A growable list: populate() sorts it.
+      metadata == null
+          ? <AmityUserMentionMetadata>[]
+          : AmityMentionMetadataGetter(metadata: metadata).getMentionedUsers(),
+    );
+    // Set directly as well: the bloc may skip this state when the file
+    // state follows right after it, and the time would be lost.
+    scheduledAt = scheduled.scheduledAt;
+    final bloc = context.read<PostComposerBloc>();
+    bloc.add(PostComposerScheduleChangedEvent(scheduledAt: scheduled.scheduledAt));
+    if (scheduled.attachments.isNotEmpty) {
+      bloc.add(PostComposerScheduledFilesEvent(
+          attachments: scheduled.attachments));
+    }
+  }
+
   /// Only new community posts, and only when the host stores scheduled posts.
   bool get canSchedule =>
       options.mode == AmityPostComposerMode.create &&
@@ -279,8 +305,10 @@ class AmityPostComposerPage extends NewBasePage {
       context,
       theme: theme,
       current: scheduledAt,
+      allowPublishNow: options.scheduledPost == null,
     );
     if (choice == null || !context.mounted) return;
+    scheduledAt = choice.at;
     context
         .read<PostComposerBloc>()
         .add(PostComposerScheduleChangedEvent(scheduledAt: choice.at));
@@ -441,6 +469,7 @@ class AmityPostComposerPage extends NewBasePage {
 
       textController.populate(text, mentionList);
     }
+    _prefillScheduledPost(context);
     textController.addListener(() {
       context
           .read<PostComposerBloc>()
@@ -479,6 +508,17 @@ class AmityPostComposerPage extends NewBasePage {
   void handleAction(BuildContext context) {
     // Prevent multiple submissions
     if (isPosting) {
+      return;
+    }
+
+    // A time that has become too soon (or a failed post's old one): pick again.
+    // Editing a scheduled post never publishes directly, so it needs a time.
+    final pickedAt = scheduledAt;
+    if ((pickedAt == null && options.scheduledPost != null) ||
+        (pickedAt != null &&
+            canSchedule &&
+            pickedAt.isBefore(PostScheduleWindow(DateTime.now()).earliest))) {
+      _pickSchedule(context);
       return;
     }
 
@@ -666,11 +706,17 @@ class AmityPostComposerPage extends NewBasePage {
 
     final isVideo = selectedMediaType == FileType.video;
     final attachments = <AmityScheduledPostAttachment>[];
-    for (final file in selectedFiles.values) {
-      final properties = file.fileInfo!.getFileProperties!;
-      final fileId = isVideo
-          ? AmityVideo(properties).fileId
-          : AmityImage(properties).fileId;
+    for (final entry in selectedFiles.entries) {
+      // Files the scheduled post already had carry their ID in the key.
+      final String? fileId;
+      if (entry.key.startsWith(amityScheduledFileKeyPrefix)) {
+        fileId = entry.key.substring(amityScheduledFileKeyPrefix.length);
+      } else {
+        final properties = entry.value.fileInfo!.getFileProperties!;
+        fileId = isVideo
+            ? AmityVideo(properties).fileId
+            : AmityImage(properties).fileId;
+      }
       if (fileId == null) continue;
       attachments.add(AmityScheduledPostAttachment(
         type: isVideo
@@ -683,9 +729,12 @@ class AmityPostComposerPage extends NewBasePage {
     // Not trimmed: the mention positions count from the start of the text.
     final text = textController.text;
     final mentionUserIds = textController.getMentionUserIds();
+    final editing = options.scheduledPost;
     final post = AmityScheduledPostDraft(
       communityId: options.targetId!,
       scheduledAt: at,
+      // The composer has no title field, so an edit keeps the old one.
+      title: editing?.title,
       text: text.trim().isEmpty ? null : text,
       attachments: attachments,
       mentionUserIds: mentionUserIds,
@@ -706,10 +755,22 @@ class AmityPostComposerPage extends NewBasePage {
       });
     }
 
-    AmityUIKit4Manager.behavior.scheduledPostBehavior.schedulePost!(post)
-        .then((_) {
+    final behavior = AmityUIKit4Manager.behavior.scheduledPostBehavior;
+    Future<void> save() async {
+      if (editing == null) return behavior.schedulePost!(post);
+      // A failed post may not be updatable in Social+: schedule a copy instead.
+      if (editing.status == AmityScheduledPostStatus.failed) {
+        await behavior.schedulePost!(post);
+        return behavior.deleteScheduledPost!(editing.id);
+      }
+      return behavior.updateScheduledPost!(editing.id, post);
+    }
+
+    save().then((_) {
       showAfterLoading(
-        l10n.post_schedule_success(formatPostScheduleTime(at)),
+        editing == null
+            ? l10n.post_schedule_success(formatPostScheduleTime(at))
+            : l10n.scheduled_posts_updated,
         AmityToastIcon.success,
       );
       if (!context.mounted) return;
@@ -724,7 +785,7 @@ class AmityPostComposerPage extends NewBasePage {
             : l10n.post_schedule_failed,
         AmityToastIcon.warning,
       );
-    });
+    }).whenComplete(behavior.notifyChanged);
   }
 
   void _onPostSuccess(BuildContext context, AmityPost post) {
