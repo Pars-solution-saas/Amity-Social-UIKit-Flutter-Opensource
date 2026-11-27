@@ -100,6 +100,10 @@ class PostComposerBloc extends Bloc<PostComposerEvent, PostComposerState> {
       emit(PostComposerTextChangeState(text: event.text));
     });
 
+    on<PostComposerScheduleChangedEvent>((event, emit) {
+      emit(PostComposerScheduleState(scheduledAt: event.scheduledAt));
+    });
+
     on<PostComposerSelectImagesEvent>((event, emit) async {
       AmityFileInfoWithUploadStatus image = AmityFileInfoWithUploadStatus()
         ..addFile(type: FileType.image);

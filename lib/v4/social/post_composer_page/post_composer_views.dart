@@ -56,7 +56,9 @@ extension PostComposerView on AmityPostComposerPage {
       child: Text(
         options.mode == AmityPostComposerMode.edit
             ? context.l10n.general_save
-            : context.l10n.general_post,
+            : scheduledAt != null
+                ? context.l10n.post_schedule_later
+                : context.l10n.general_post,
         style: TextStyle(
           fontSize: 15,
           fontWeight: FontWeight.w400,

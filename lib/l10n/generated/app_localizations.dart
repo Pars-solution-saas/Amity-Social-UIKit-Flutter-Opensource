@@ -1095,6 +1095,90 @@ abstract class AppLocalizations {
   /// **'Post'**
   String get general_post;
 
+  /// Schedule row title and sheet title in the post composer
+  ///
+  /// In en, this message translates to:
+  /// **'Publish'**
+  String get post_schedule_title;
+
+  /// Schedule row value when the post is published right away
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get post_schedule_now;
+
+  /// Schedule row subtitle when publishing right away
+  ///
+  /// In en, this message translates to:
+  /// **'Published as soon as you post'**
+  String get post_schedule_now_hint;
+
+  /// Schedule sheet option to publish right away
+  ///
+  /// In en, this message translates to:
+  /// **'Publish now'**
+  String get post_schedule_publish_now;
+
+  /// Schedule sheet option, and the composer button when a time is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get post_schedule_later;
+
+  /// Schedule row label above the chosen time
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled for'**
+  String get post_schedule_scheduled_for;
+
+  /// Schedule row action when a time is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get post_schedule_change;
+
+  /// Schedule sheet label for the time field
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get post_schedule_time;
+
+  /// Schedule sheet help text
+  ///
+  /// In en, this message translates to:
+  /// **'The post stays hidden until this time and is then published automatically. Choose at least 5 minutes and at most 3 months ahead.'**
+  String get post_schedule_hidden_hint;
+
+  /// Schedule sheet error for a time too close
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time at least 5 minutes from now.'**
+  String get post_schedule_too_soon;
+
+  /// Schedule sheet error for a time too far ahead
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time within 3 months.'**
+  String get post_schedule_too_late;
+
+  /// Loading toast while a post is being scheduled
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduling'**
+  String get post_schedule_loading;
+
+  /// Toast after a post is scheduled
+  ///
+  /// In en, this message translates to:
+  /// **'Post scheduled for {time}'**
+  String post_schedule_success(String time);
+
+  /// Toast when scheduling a post fails
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t schedule the post. Please try again.'**
+  String get post_schedule_failed;
+
   /// Label for comments button
   ///
   /// In en, this message translates to:

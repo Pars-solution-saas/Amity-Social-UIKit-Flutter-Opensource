@@ -707,6 +707,68 @@
   "@general_post": {
     "description": "Label for post button"
   },
+  "post_schedule_title": "Publicación",
+  "@post_schedule_title": {
+    "description": "Schedule row title and sheet title in the post composer"
+  },
+  "post_schedule_now": "Ahora",
+  "@post_schedule_now": {
+    "description": "Schedule row value when the post is published right away"
+  },
+  "post_schedule_now_hint": "Se publica de inmediato",
+  "@post_schedule_now_hint": {
+    "description": "Schedule row subtitle when publishing right away"
+  },
+  "post_schedule_publish_now": "Publicar ahora",
+  "@post_schedule_publish_now": {
+    "description": "Schedule sheet option to publish right away"
+  },
+  "post_schedule_later": "Programar",
+  "@post_schedule_later": {
+    "description": "Schedule sheet option, and the composer button when a time is chosen"
+  },
+  "post_schedule_scheduled_for": "Programada para",
+  "@post_schedule_scheduled_for": {
+    "description": "Schedule row label above the chosen time"
+  },
+  "post_schedule_change": "Cambiar",
+  "@post_schedule_change": {
+    "description": "Schedule row action when a time is chosen"
+  },
+  "post_schedule_time": "Hora",
+  "@post_schedule_time": {
+    "description": "Schedule sheet label for the time field"
+  },
+  "post_schedule_hidden_hint": "La publicación queda oculta hasta esta hora y luego se publica automáticamente. Elige al menos 5 minutos y como máximo 3 meses de antelación.",
+  "@post_schedule_hidden_hint": {
+    "description": "Schedule sheet help text"
+  },
+  "post_schedule_too_soon": "Elige una hora al menos 5 minutos a partir de ahora.",
+  "@post_schedule_too_soon": {
+    "description": "Schedule sheet error for a time too close"
+  },
+  "post_schedule_too_late": "Elige una hora dentro de los próximos 3 meses.",
+  "@post_schedule_too_late": {
+    "description": "Schedule sheet error for a time too far ahead"
+  },
+  "post_schedule_loading": "Programando",
+  "@post_schedule_loading": {
+    "description": "Loading toast while a post is being scheduled"
+  },
+  "post_schedule_success": "Publicación programada para {time}",
+  "@post_schedule_success": {
+    "description": "Toast after a post is scheduled",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "Tue 1 Dec 2026 \u00b7 07:30"
+      }
+    }
+  },
+  "post_schedule_failed": "No se pudo programar la publicación. Inténtalo de nuevo.",
+  "@post_schedule_failed": {
+    "description": "Toast when scheduling a post fails"
+  },
   "general_posting": "Publicando",
   "@general_posting": {
     "description": "Label for posting states"

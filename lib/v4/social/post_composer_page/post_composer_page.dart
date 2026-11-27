@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:amity_sdk/amity_sdk.dart';
+import 'package:amity_uikit_beta_service/amity_uikit.dart';
 import 'package:amity_uikit_beta_service/l10n/localization_helper.dart';
 import 'package:amity_uikit_beta_service/v4/core/base_page.dart';
 import 'package:amity_uikit_beta_service/v4/core/toast/amity_uikit_toast.dart';
@@ -12,6 +13,8 @@ import 'package:amity_uikit_beta_service/v4/social/post_composer_page/post_camer
 import 'package:amity_uikit_beta_service/v4/social/post_composer_page/post_composer_file_picker.dart';
 import 'package:amity_uikit_beta_service/v4/social/post_composer_page/post_composer_views.dart';
 import 'package:amity_uikit_beta_service/v4/social/post_composer_page/post_composer_model.dart';
+import 'package:amity_uikit_beta_service/v4/social/post_composer_page/post_schedule_views.dart';
+import 'package:amity_uikit_beta_service/v4/social/post_composer_page/scheduled_post_behavior.dart';
 import 'package:amity_uikit_beta_service/v4/utils/CustomBottomSheet/custom_buttom_sheet.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
@@ -44,6 +47,9 @@ class AmityPostComposerPage extends NewBasePage {
   bool isMediaReady = false;
   bool isPosting = false;
   String appName = '';
+
+  /// When set, the post is scheduled through the host instead of published.
+  DateTime? scheduledAt;
 
   AmityPostComposerPage({Key? key, required this.options, this.onPopRequested})
       : super(key: key, pageId: 'post_composer_page');
@@ -132,6 +138,10 @@ class AmityPostComposerPage extends NewBasePage {
               updatePostButtonStatus();
             }
 
+            if (state is PostComposerScheduleState) {
+              scheduledAt = state.scheduledAt;
+            }
+
             if (state is PostComposerSelectedFiles) {
               selectedFiles = state.selectedFiles;
               existingFileKeys ??= selectedFiles.keys.toSet();
@@ -198,6 +208,12 @@ class AmityPostComposerPage extends NewBasePage {
                                   color: Colors.transparent,
                                   child: mediaListView(context, selectedFiles),
                                 ),
+                                if (canSchedule)
+                                  AmityPostScheduleRow(
+                                    theme: theme,
+                                    scheduledAt: scheduledAt,
+                                    onTap: () => _pickSchedule(context),
+                                  ),
                                 const SizedBox(height: 200),
                               ],
                             ),
@@ -248,6 +264,26 @@ class AmityPostComposerPage extends NewBasePage {
         );
       }),
     );
+  }
+
+  /// Only new community posts, and only when the host stores scheduled posts.
+  bool get canSchedule =>
+      options.mode == AmityPostComposerMode.create &&
+      options.targetType == AmityPostTargetType.COMMUNITY &&
+      options.targetId != null &&
+      AmityUIKit4Manager.behavior.scheduledPostBehavior.isEnabled;
+
+  Future<void> _pickSchedule(BuildContext context) async {
+    FocusScope.of(context).unfocus();
+    final choice = await showPostScheduleSheet(
+      context,
+      theme: theme,
+      current: scheduledAt,
+    );
+    if (choice == null || !context.mounted) return;
+    context
+        .read<PostComposerBloc>()
+        .add(PostComposerScheduleChangedEvent(scheduledAt: choice.at));
   }
 
   void updatePostButtonStatus() {
@@ -449,8 +485,11 @@ class AmityPostComposerPage extends NewBasePage {
     // Disable the button immediately
     isPosting = true;
 
+    final at = scheduledAt;
     if (options.mode == AmityPostComposerMode.edit) {
       _editPost(context);
+    } else if (at != null && canSchedule) {
+      _schedulePost(context, at);
     } else {
       _createPost(context);
     }
@@ -616,6 +655,65 @@ class AmityPostComposerPage extends NewBasePage {
       isPosting = false;
       _showToast(
           context, context.l10n.error_create_post, AmityToastIcon.warning);
+    });
+  }
+
+  /// Hands the post to the host's backend instead of publishing it now.
+  void _schedulePost(BuildContext context, DateTime at) {
+    final l10n = context.l10n;
+    context.read<AmityToastBloc>().add(AmityToastLoading(
+        message: l10n.post_schedule_loading, icon: AmityToastIcon.loading));
+
+    final isVideo = selectedMediaType == FileType.video;
+    final attachments = <AmityScheduledPostAttachment>[];
+    for (final file in selectedFiles.values) {
+      final properties = file.fileInfo!.getFileProperties!;
+      final fileId = isVideo
+          ? AmityVideo(properties).fileId
+          : AmityImage(properties).fileId;
+      if (fileId == null) continue;
+      attachments.add(AmityScheduledPostAttachment(
+        type: isVideo
+            ? AmityScheduledPostAttachmentType.video
+            : AmityScheduledPostAttachmentType.image,
+        fileId: fileId,
+      ));
+    }
+
+    // Not trimmed: the mention positions count from the start of the text.
+    final text = textController.text;
+    final mentionUserIds = textController.getMentionUserIds();
+    final post = AmityScheduledPostDraft(
+      communityId: options.targetId!,
+      scheduledAt: at,
+      text: text.trim().isEmpty ? null : text,
+      attachments: attachments,
+      mentionUserIds: mentionUserIds,
+      mentionMetadata: mentionUserIds.isEmpty
+          ? null
+          : AmityMentionMetadataCreator(
+                  textController.getAmityMentionMetadata())
+              .create(),
+    );
+
+    AmityUIKit4Manager.behavior.scheduledPostBehavior.schedulePost!(post)
+        .then((_) {
+      if (!context.mounted) return;
+      context.read<AmityToastBloc>().add(AmityToastShort(
+          message: l10n.post_schedule_success(formatPostScheduleTime(at)),
+          icon: AmityToastIcon.success));
+      Navigator.pop(context);
+      onPopRequested?.call(true);
+    }).onError((error, stackTrace) {
+      // Re-enable button on error to allow retry
+      isPosting = false;
+      if (!context.mounted) return;
+      _showToast(
+          context,
+          error is AmityScheduledPostException
+              ? error.message
+              : l10n.post_schedule_failed,
+          AmityToastIcon.warning);
     });
   }
 

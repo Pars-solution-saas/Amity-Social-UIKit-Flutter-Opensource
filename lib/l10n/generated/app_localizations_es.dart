@@ -600,6 +600,54 @@ class AppLocalizationsEs extends AppLocalizations {
   String get general_post => 'Publicar';
 
   @override
+  String get post_schedule_title => 'Publicación';
+
+  @override
+  String get post_schedule_now => 'Ahora';
+
+  @override
+  String get post_schedule_now_hint => 'Se publica de inmediato';
+
+  @override
+  String get post_schedule_publish_now => 'Publicar ahora';
+
+  @override
+  String get post_schedule_later => 'Programar';
+
+  @override
+  String get post_schedule_scheduled_for => 'Programada para';
+
+  @override
+  String get post_schedule_change => 'Cambiar';
+
+  @override
+  String get post_schedule_time => 'Hora';
+
+  @override
+  String get post_schedule_hidden_hint =>
+      'La publicación queda oculta hasta esta hora y luego se publica automáticamente. Elige al menos 5 minutos y como máximo 3 meses de antelación.';
+
+  @override
+  String get post_schedule_too_soon =>
+      'Elige una hora al menos 5 minutos a partir de ahora.';
+
+  @override
+  String get post_schedule_too_late =>
+      'Elige una hora dentro de los próximos 3 meses.';
+
+  @override
+  String get post_schedule_loading => 'Programando';
+
+  @override
+  String post_schedule_success(String time) {
+    return 'Publicación programada para $time';
+  }
+
+  @override
+  String get post_schedule_failed =>
+      'No se pudo programar la publicación. Inténtalo de nuevo.';
+
+  @override
   String get general_comments => 'Comentarios';
 
   @override
@@ -2429,6 +2477,54 @@ class AppLocalizationsEsCl extends AppLocalizationsEs {
 
   @override
   String get general_post => 'Publicar';
+
+  @override
+  String get post_schedule_title => 'Publicación';
+
+  @override
+  String get post_schedule_now => 'Ahora';
+
+  @override
+  String get post_schedule_now_hint => 'Se publica de inmediato';
+
+  @override
+  String get post_schedule_publish_now => 'Publicar ahora';
+
+  @override
+  String get post_schedule_later => 'Programar';
+
+  @override
+  String get post_schedule_scheduled_for => 'Programada para';
+
+  @override
+  String get post_schedule_change => 'Cambiar';
+
+  @override
+  String get post_schedule_time => 'Hora';
+
+  @override
+  String get post_schedule_hidden_hint =>
+      'La publicación queda oculta hasta esta hora y luego se publica automáticamente. Elige al menos 5 minutos y como máximo 3 meses de antelación.';
+
+  @override
+  String get post_schedule_too_soon =>
+      'Elige una hora al menos 5 minutos a partir de ahora.';
+
+  @override
+  String get post_schedule_too_late =>
+      'Elige una hora dentro de los próximos 3 meses.';
+
+  @override
+  String get post_schedule_loading => 'Programando';
+
+  @override
+  String post_schedule_success(String time) {
+    return 'Publicación programada para $time';
+  }
+
+  @override
+  String get post_schedule_failed =>
+      'No se pudo programar la publicación. Inténtalo de nuevo.';
 
   @override
   String get general_comments => 'Comentarios';
@@ -4261,6 +4357,54 @@ class AppLocalizationsEsCo extends AppLocalizationsEs {
   String get general_post => 'Publicar';
 
   @override
+  String get post_schedule_title => 'Publicación';
+
+  @override
+  String get post_schedule_now => 'Ahora';
+
+  @override
+  String get post_schedule_now_hint => 'Se publica de inmediato';
+
+  @override
+  String get post_schedule_publish_now => 'Publicar ahora';
+
+  @override
+  String get post_schedule_later => 'Programar';
+
+  @override
+  String get post_schedule_scheduled_for => 'Programada para';
+
+  @override
+  String get post_schedule_change => 'Cambiar';
+
+  @override
+  String get post_schedule_time => 'Hora';
+
+  @override
+  String get post_schedule_hidden_hint =>
+      'La publicación queda oculta hasta esta hora y luego se publica automáticamente. Elige al menos 5 minutos y como máximo 3 meses de antelación.';
+
+  @override
+  String get post_schedule_too_soon =>
+      'Elige una hora al menos 5 minutos a partir de ahora.';
+
+  @override
+  String get post_schedule_too_late =>
+      'Elige una hora dentro de los próximos 3 meses.';
+
+  @override
+  String get post_schedule_loading => 'Programando';
+
+  @override
+  String post_schedule_success(String time) {
+    return 'Publicación programada para $time';
+  }
+
+  @override
+  String get post_schedule_failed =>
+      'No se pudo programar la publicación. Inténtalo de nuevo.';
+
+  @override
   String get general_comments => 'Comentarios';
 
   @override
@@ -6091,6 +6235,54 @@ class AppLocalizationsEsMx extends AppLocalizationsEs {
   String get general_post => 'Publicar';
 
   @override
+  String get post_schedule_title => 'Publicación';
+
+  @override
+  String get post_schedule_now => 'Ahora';
+
+  @override
+  String get post_schedule_now_hint => 'Se publica de inmediato';
+
+  @override
+  String get post_schedule_publish_now => 'Publicar ahora';
+
+  @override
+  String get post_schedule_later => 'Programar';
+
+  @override
+  String get post_schedule_scheduled_for => 'Programada para';
+
+  @override
+  String get post_schedule_change => 'Cambiar';
+
+  @override
+  String get post_schedule_time => 'Hora';
+
+  @override
+  String get post_schedule_hidden_hint =>
+      'La publicación queda oculta hasta esta hora y luego se publica automáticamente. Elige al menos 5 minutos y como máximo 3 meses de antelación.';
+
+  @override
+  String get post_schedule_too_soon =>
+      'Elige una hora al menos 5 minutos a partir de ahora.';
+
+  @override
+  String get post_schedule_too_late =>
+      'Elige una hora dentro de los próximos 3 meses.';
+
+  @override
+  String get post_schedule_loading => 'Programando';
+
+  @override
+  String post_schedule_success(String time) {
+    return 'Publicación programada para $time';
+  }
+
+  @override
+  String get post_schedule_failed =>
+      'No se pudo programar la publicación. Inténtalo de nuevo.';
+
+  @override
   String get general_comments => 'Comentarios';
 
   @override
@@ -7919,6 +8111,54 @@ class AppLocalizationsEsPe extends AppLocalizationsEs {
 
   @override
   String get general_post => 'Publicar';
+
+  @override
+  String get post_schedule_title => 'Publicación';
+
+  @override
+  String get post_schedule_now => 'Ahora';
+
+  @override
+  String get post_schedule_now_hint => 'Se publica de inmediato';
+
+  @override
+  String get post_schedule_publish_now => 'Publicar ahora';
+
+  @override
+  String get post_schedule_later => 'Programar';
+
+  @override
+  String get post_schedule_scheduled_for => 'Programada para';
+
+  @override
+  String get post_schedule_change => 'Cambiar';
+
+  @override
+  String get post_schedule_time => 'Hora';
+
+  @override
+  String get post_schedule_hidden_hint =>
+      'La publicación queda oculta hasta esta hora y luego se publica automáticamente. Elige al menos 5 minutos y como máximo 3 meses de antelación.';
+
+  @override
+  String get post_schedule_too_soon =>
+      'Elige una hora al menos 5 minutos a partir de ahora.';
+
+  @override
+  String get post_schedule_too_late =>
+      'Elige una hora dentro de los próximos 3 meses.';
+
+  @override
+  String get post_schedule_loading => 'Programando';
+
+  @override
+  String post_schedule_success(String time) {
+    return 'Publicación programada para $time';
+  }
+
+  @override
+  String get post_schedule_failed =>
+      'No se pudo programar la publicación. Inténtalo de nuevo.';
 
   @override
   String get general_comments => 'Comentarios';

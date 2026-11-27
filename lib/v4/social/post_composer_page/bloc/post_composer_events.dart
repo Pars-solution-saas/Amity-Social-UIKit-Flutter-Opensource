@@ -49,6 +49,16 @@ class PostComposerTextChangeEvent extends PostComposerEvent {
   });
 }
 
+/// A scheduled time was picked, or cleared (null) to publish now.
+class PostComposerScheduleChangedEvent extends PostComposerEvent {
+  final DateTime? scheduledAt;
+
+  const PostComposerScheduleChangedEvent({required this.scheduledAt});
+
+  @override
+  List<Object> get props => [if (scheduledAt != null) scheduledAt!];
+}
+
 class PostComposerDeleteFileEvent extends PostComposerEvent {
   final String filePath;
 

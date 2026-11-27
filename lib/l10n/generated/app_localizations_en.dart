@@ -597,6 +597,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String get general_post => 'Post';
 
   @override
+  String get post_schedule_title => 'Publish';
+
+  @override
+  String get post_schedule_now => 'Now';
+
+  @override
+  String get post_schedule_now_hint => 'Published as soon as you post';
+
+  @override
+  String get post_schedule_publish_now => 'Publish now';
+
+  @override
+  String get post_schedule_later => 'Schedule';
+
+  @override
+  String get post_schedule_scheduled_for => 'Scheduled for';
+
+  @override
+  String get post_schedule_change => 'Change';
+
+  @override
+  String get post_schedule_time => 'Time';
+
+  @override
+  String get post_schedule_hidden_hint =>
+      'The post stays hidden until this time and is then published automatically. Choose at least 5 minutes and at most 3 months ahead.';
+
+  @override
+  String get post_schedule_too_soon =>
+      'Choose a time at least 5 minutes from now.';
+
+  @override
+  String get post_schedule_too_late => 'Choose a time within 3 months.';
+
+  @override
+  String get post_schedule_loading => 'Scheduling';
+
+  @override
+  String post_schedule_success(String time) {
+    return 'Post scheduled for $time';
+  }
+
+  @override
+  String get post_schedule_failed =>
+      'Couldn\'t schedule the post. Please try again.';
+
+  @override
   String get general_comments => 'Comments';
 
   @override
