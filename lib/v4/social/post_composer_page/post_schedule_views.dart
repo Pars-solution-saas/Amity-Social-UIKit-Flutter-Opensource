@@ -169,15 +169,20 @@ class _PostScheduleSheetState extends State<_PostScheduleSheet> {
   @override
   void initState() {
     super.initState();
-    // Default to the next whole hour that is far enough ahead.
+    // Default to the earliest allowed time, rounded up to the next 5 minutes.
     final start = widget.current ??
-        _nextWholeHour(PostScheduleWindow(DateTime.now()).earliest);
+        _roundUpTo5Minutes(PostScheduleWindow(DateTime.now()).earliest);
     _date = DateUtils.dateOnly(start);
     _time = TimeOfDay.fromDateTime(start);
   }
 
-  static DateTime _nextWholeHour(DateTime from) =>
-      DateTime(from.year, from.month, from.day, from.hour + 1);
+  /// 16:02 → 16:05, 16:05:30 → 16:10; an exact 16:05:00 stays.
+  static DateTime _roundUpTo5Minutes(DateTime from) {
+    final hasSeconds = from.second > 0 || from.millisecond > 0;
+    final minute = ((from.minute + (hasSeconds ? 1 : 0)) / 5).ceil() * 5;
+    // DateTime rolls minute 60 over into the next hour.
+    return DateTime(from.year, from.month, from.day, from.hour, minute);
+  }
 
   DateTime get _chosen =>
       DateTime(_date.year, _date.month, _date.day, _time.hour, _time.minute);
