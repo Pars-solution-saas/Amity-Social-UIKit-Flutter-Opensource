@@ -597,6 +597,137 @@ class AppLocalizationsEn extends AppLocalizations {
   String get general_post => 'Post';
 
   @override
+  String get post_schedule_title => 'Publish';
+
+  @override
+  String get post_schedule_now => 'Now';
+
+  @override
+  String get post_schedule_now_hint => 'Published as soon as you post';
+
+  @override
+  String get post_schedule_publish_now => 'Publish now';
+
+  @override
+  String get post_schedule_later => 'Schedule';
+
+  @override
+  String get post_schedule_scheduled_for => 'Scheduled for';
+
+  @override
+  String get post_schedule_change => 'Change';
+
+  @override
+  String get post_schedule_time => 'Time';
+
+  @override
+  String get post_schedule_hidden_hint =>
+      'The post stays hidden until this time and is then published automatically. Choose at least 5 minutes and at most 3 months ahead.';
+
+  @override
+  String get post_schedule_too_soon =>
+      'Choose a time at least 5 minutes from now.';
+
+  @override
+  String get post_schedule_too_late => 'Choose a time within 3 months.';
+
+  @override
+  String get post_schedule_loading => 'Scheduling';
+
+  @override
+  String post_schedule_success(String time) {
+    return 'Post scheduled for $time';
+  }
+
+  @override
+  String get post_schedule_failed =>
+      'Couldn\'t schedule the post. Please try again.';
+
+  @override
+  String get scheduled_posts_title => 'Scheduled posts';
+
+  @override
+  String scheduled_posts_banner_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count scheduled posts',
+      one: '1 scheduled post',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scheduled_posts_banner_failed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count couldn\'t be published',
+      one: '1 couldn\'t be published',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scheduled_posts_needs_attention => 'Needs attention';
+
+  @override
+  String get scheduled_posts_upcoming => 'Upcoming';
+
+  @override
+  String get scheduled_posts_status_waiting => 'Scheduled';
+
+  @override
+  String get scheduled_posts_status_failed => 'Failed';
+
+  @override
+  String get scheduled_posts_failed_hint => 'This post couldn\'t be published.';
+
+  @override
+  String get scheduled_posts_empty => 'No scheduled posts';
+
+  @override
+  String get scheduled_posts_load_failed => 'Couldn\'t load scheduled posts.';
+
+  @override
+  String get scheduled_posts_retry => 'Try again';
+
+  @override
+  String get scheduled_posts_delete_title => 'Delete scheduled post?';
+
+  @override
+  String get scheduled_posts_delete_message =>
+      'The post won\'t be published. This can\'t be undone.';
+
+  @override
+  String get scheduled_posts_deleted => 'Scheduled post deleted';
+
+  @override
+  String get scheduled_posts_delete_failed =>
+      'Couldn\'t delete the post. Please try again.';
+
+  @override
+  String get scheduled_posts_change_time => 'Change time';
+
+  @override
+  String get scheduled_posts_schedule_again => 'Schedule again';
+
+  @override
+  String scheduled_posts_rescheduled(String time) {
+    return 'Rescheduled for $time';
+  }
+
+  @override
+  String get scheduled_posts_reschedule_failed =>
+      'Couldn\'t change the time. Please try again.';
+
+  @override
+  String get scheduled_posts_edit_title => 'Edit scheduled post';
+
+  @override
+  String get scheduled_posts_updated => 'Scheduled post updated';
+
+  @override
   String get general_comments => 'Comments';
 
   @override

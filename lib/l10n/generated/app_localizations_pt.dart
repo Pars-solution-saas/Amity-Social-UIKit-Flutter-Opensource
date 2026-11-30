@@ -599,6 +599,140 @@ class AppLocalizationsPt extends AppLocalizations {
   String get general_post => 'Publicar';
 
   @override
+  String get post_schedule_title => 'Publicação';
+
+  @override
+  String get post_schedule_now => 'Agora';
+
+  @override
+  String get post_schedule_now_hint => 'Publicado imediatamente';
+
+  @override
+  String get post_schedule_publish_now => 'Publicar agora';
+
+  @override
+  String get post_schedule_later => 'Agendar';
+
+  @override
+  String get post_schedule_scheduled_for => 'Agendado para';
+
+  @override
+  String get post_schedule_change => 'Alterar';
+
+  @override
+  String get post_schedule_time => 'Horário';
+
+  @override
+  String get post_schedule_hidden_hint =>
+      'A publicação fica oculta até este horário e depois é publicada automaticamente. Escolha pelo menos 5 minutos e no máximo 3 meses de antecedência.';
+
+  @override
+  String get post_schedule_too_soon =>
+      'Escolha um horário a pelo menos 5 minutos de agora.';
+
+  @override
+  String get post_schedule_too_late =>
+      'Escolha um horário dentro dos próximos 3 meses.';
+
+  @override
+  String get post_schedule_loading => 'Agendando';
+
+  @override
+  String post_schedule_success(String time) {
+    return 'Publicação agendada para $time';
+  }
+
+  @override
+  String get post_schedule_failed =>
+      'Não foi possível agendar a publicação. Tente novamente.';
+
+  @override
+  String get scheduled_posts_title => 'Publicações agendadas';
+
+  @override
+  String scheduled_posts_banner_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count publicações agendadas',
+      one: '1 publicação agendada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scheduled_posts_banner_failed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count não puderam ser publicadas',
+      one: '1 não pôde ser publicada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scheduled_posts_needs_attention => 'Requer atenção';
+
+  @override
+  String get scheduled_posts_upcoming => 'Próximas';
+
+  @override
+  String get scheduled_posts_status_waiting => 'Agendada';
+
+  @override
+  String get scheduled_posts_status_failed => 'Falhou';
+
+  @override
+  String get scheduled_posts_failed_hint =>
+      'Não foi possível publicar esta publicação.';
+
+  @override
+  String get scheduled_posts_empty => 'Nenhuma publicação agendada';
+
+  @override
+  String get scheduled_posts_load_failed =>
+      'Não foi possível carregar as publicações agendadas.';
+
+  @override
+  String get scheduled_posts_retry => 'Tentar novamente';
+
+  @override
+  String get scheduled_posts_delete_title => 'Excluir publicação agendada?';
+
+  @override
+  String get scheduled_posts_delete_message =>
+      'A publicação não será publicada. Esta ação não pode ser desfeita.';
+
+  @override
+  String get scheduled_posts_deleted => 'Publicação agendada excluída';
+
+  @override
+  String get scheduled_posts_delete_failed =>
+      'Não foi possível excluir a publicação. Tente novamente.';
+
+  @override
+  String get scheduled_posts_change_time => 'Alterar horário';
+
+  @override
+  String get scheduled_posts_schedule_again => 'Agendar novamente';
+
+  @override
+  String scheduled_posts_rescheduled(String time) {
+    return 'Reagendada para $time';
+  }
+
+  @override
+  String get scheduled_posts_reschedule_failed =>
+      'Não foi possível alterar o horário. Tente novamente.';
+
+  @override
+  String get scheduled_posts_edit_title => 'Editar publicação agendada';
+
+  @override
+  String get scheduled_posts_updated => 'Publicação agendada atualizada';
+
+  @override
   String get general_comments => 'Comentários';
 
   @override
@@ -2428,6 +2562,140 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get general_post => 'Publicar';
+
+  @override
+  String get post_schedule_title => 'Publicação';
+
+  @override
+  String get post_schedule_now => 'Agora';
+
+  @override
+  String get post_schedule_now_hint => 'Publicado imediatamente';
+
+  @override
+  String get post_schedule_publish_now => 'Publicar agora';
+
+  @override
+  String get post_schedule_later => 'Agendar';
+
+  @override
+  String get post_schedule_scheduled_for => 'Agendado para';
+
+  @override
+  String get post_schedule_change => 'Alterar';
+
+  @override
+  String get post_schedule_time => 'Horário';
+
+  @override
+  String get post_schedule_hidden_hint =>
+      'A publicação fica oculta até este horário e depois é publicada automaticamente. Escolha pelo menos 5 minutos e no máximo 3 meses de antecedência.';
+
+  @override
+  String get post_schedule_too_soon =>
+      'Escolha um horário a pelo menos 5 minutos de agora.';
+
+  @override
+  String get post_schedule_too_late =>
+      'Escolha um horário dentro dos próximos 3 meses.';
+
+  @override
+  String get post_schedule_loading => 'Agendando';
+
+  @override
+  String post_schedule_success(String time) {
+    return 'Publicação agendada para $time';
+  }
+
+  @override
+  String get post_schedule_failed =>
+      'Não foi possível agendar a publicação. Tente novamente.';
+
+  @override
+  String get scheduled_posts_title => 'Publicações agendadas';
+
+  @override
+  String scheduled_posts_banner_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count publicações agendadas',
+      one: '1 publicação agendada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scheduled_posts_banner_failed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count não puderam ser publicadas',
+      one: '1 não pôde ser publicada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scheduled_posts_needs_attention => 'Requer atenção';
+
+  @override
+  String get scheduled_posts_upcoming => 'Próximas';
+
+  @override
+  String get scheduled_posts_status_waiting => 'Agendada';
+
+  @override
+  String get scheduled_posts_status_failed => 'Falhou';
+
+  @override
+  String get scheduled_posts_failed_hint =>
+      'Não foi possível publicar esta publicação.';
+
+  @override
+  String get scheduled_posts_empty => 'Nenhuma publicação agendada';
+
+  @override
+  String get scheduled_posts_load_failed =>
+      'Não foi possível carregar as publicações agendadas.';
+
+  @override
+  String get scheduled_posts_retry => 'Tentar novamente';
+
+  @override
+  String get scheduled_posts_delete_title => 'Excluir publicação agendada?';
+
+  @override
+  String get scheduled_posts_delete_message =>
+      'A publicação não será publicada. Esta ação não pode ser desfeita.';
+
+  @override
+  String get scheduled_posts_deleted => 'Publicação agendada excluída';
+
+  @override
+  String get scheduled_posts_delete_failed =>
+      'Não foi possível excluir a publicação. Tente novamente.';
+
+  @override
+  String get scheduled_posts_change_time => 'Alterar horário';
+
+  @override
+  String get scheduled_posts_schedule_again => 'Agendar novamente';
+
+  @override
+  String scheduled_posts_rescheduled(String time) {
+    return 'Reagendada para $time';
+  }
+
+  @override
+  String get scheduled_posts_reschedule_failed =>
+      'Não foi possível alterar o horário. Tente novamente.';
+
+  @override
+  String get scheduled_posts_edit_title => 'Editar publicação agendada';
+
+  @override
+  String get scheduled_posts_updated => 'Publicação agendada atualizada';
 
   @override
   String get general_comments => 'Comentários';

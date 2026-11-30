@@ -49,6 +49,26 @@ class PostComposerTextChangeEvent extends PostComposerEvent {
   });
 }
 
+/// A scheduled time was picked, or cleared (null) to publish now.
+class PostComposerScheduleChangedEvent extends PostComposerEvent {
+  final DateTime? scheduledAt;
+
+  const PostComposerScheduleChangedEvent({required this.scheduledAt});
+
+  @override
+  List<Object> get props => [if (scheduledAt != null) scheduledAt!];
+}
+
+/// A scheduled post's existing files, shown as already uploaded.
+class PostComposerScheduledFilesEvent extends PostComposerEvent {
+  final List<AmityScheduledPostAttachment> attachments;
+
+  const PostComposerScheduledFilesEvent({required this.attachments});
+
+  @override
+  List<Object> get props => [attachments];
+}
+
 class PostComposerDeleteFileEvent extends PostComposerEvent {
   final String filePath;
 
