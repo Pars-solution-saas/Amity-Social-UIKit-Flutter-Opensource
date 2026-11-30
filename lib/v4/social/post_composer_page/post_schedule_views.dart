@@ -102,16 +102,20 @@ String formatPostScheduleTime(DateTime at) =>
 class PostScheduleWindow {
   PostScheduleWindow(DateTime now)
       : earliest = now.add(AmityScheduledPostBehavior.minimumLead),
-        latest = DateTime(
-          now.year,
-          now.month + AmityScheduledPostBehavior.maximumMonthsAhead,
-          now.day,
-          now.hour,
-          now.minute,
-        );
+        latest = _monthsAheadInUtc(
+            now, AmityScheduledPostBehavior.maximumMonthsAhead);
 
   final DateTime earliest;
   final DateTime latest;
+
+  /// Counted in UTC like the backend, so a summer/winter time change in
+  /// between can't let the picker allow an hour the backend refuses.
+  static DateTime _monthsAheadInUtc(DateTime now, int months) {
+    final utc = now.toUtc();
+    return DateTime.utc(
+            utc.year, utc.month + months, utc.day, utc.hour, utc.minute)
+        .toLocal();
+  }
 }
 
 /// The result of the sheet: [at] is null for "publish now".
