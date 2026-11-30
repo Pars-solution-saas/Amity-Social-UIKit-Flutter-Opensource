@@ -132,7 +132,11 @@ class _ScheduledPostsListState extends State<_ScheduledPostsList> {
     try {
       if (isFailed) {
         await _behavior.schedulePost!(post.draftAt(at));
-        await _behavior.deleteScheduledPost!(post.id);
+        // The copy exists now: if the delete fails, the old post just stays
+        // in the list as failed, so it isn't reported as a failed reschedule.
+        try {
+          await _behavior.deleteScheduledPost!(post.id);
+        } catch (_) {}
       } else {
         await _behavior.updateScheduledPost!(post.id, post.draftAt(at));
       }

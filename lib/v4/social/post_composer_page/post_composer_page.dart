@@ -761,7 +761,8 @@ class AmityPostComposerPage extends NewBasePage {
       // A failed post may not be updatable in Social+: schedule a copy instead.
       if (editing.status == AmityScheduledPostStatus.failed) {
         await behavior.schedulePost!(post);
-        return behavior.deleteScheduledPost!(editing.id);
+        await _removeReplacedPost(editing.id);
+        return;
       }
       return behavior.updateScheduledPost!(editing.id, post);
     }
@@ -786,6 +787,16 @@ class AmityPostComposerPage extends NewBasePage {
         AmityToastIcon.warning,
       );
     }).whenComplete(behavior.notifyChanged);
+  }
+
+  /// The copy is already scheduled, so a failed delete must not count as a
+  /// failed save: retrying would schedule a second copy. The old post then
+  /// stays in the list as failed and can be deleted by hand.
+  Future<void> _removeReplacedPost(String id) async {
+    try {
+      await AmityUIKit4Manager.behavior.scheduledPostBehavior
+          .deleteScheduledPost!(id);
+    } catch (_) {}
   }
 
   void _onPostSuccess(BuildContext context, AmityPost post) {
