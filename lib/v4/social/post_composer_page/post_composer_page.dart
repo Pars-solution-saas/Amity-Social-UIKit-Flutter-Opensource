@@ -141,6 +141,9 @@ class AmityPostComposerPage extends NewBasePage {
 
             if (state is PostComposerScheduleState) {
               scheduledAt = state.scheduledAt;
+              // The prefill sets the text before the listener exists, so a
+              // text-only scheduled post needs the button recalculated here.
+              updatePostButtonStatus();
             }
 
             if (state is PostComposerSelectedFiles) {
