@@ -62,6 +62,9 @@ class _ScheduledPostsListState extends State<_ScheduledPostsList> {
   final _behavior = AmityUIKit4Manager.behavior.scheduledPostBehavior;
   late Future<List<AmityScheduledPost>> _posts;
 
+  // Posts being rescheduled: a second tap meanwhile would schedule a second copy.
+  final _rescheduling = <String>{};
+
   @override
   void initState() {
     super.initState();
@@ -117,41 +120,49 @@ class _ScheduledPostsListState extends State<_ScheduledPostsList> {
   /// the failed one, since Social+ doesn't say whether a failed post can be
   /// updated.
   Future<void> _reschedule(AmityScheduledPost post) async {
-    final l10n = context.l10n;
-    final toasts = context.read<AmityToastBloc>();
-    final isFailed = post.status == AmityScheduledPostStatus.failed;
-    final choice = await showPostScheduleSheet(
-      context,
-      theme: widget.theme,
-      current: isFailed ? null : post.scheduledAt,
-      allowPublishNow: false,
-    );
-    final at = choice?.at;
-    if (at == null) return;
+    if (_rescheduling.contains(post.id)) return;
+    setState(() => _rescheduling.add(post.id));
 
     try {
-      if (isFailed) {
-        await _behavior.schedulePost!(post.draftAt(at));
-        // The copy exists now: if the delete fails, the old post just stays
-        // in the list as failed, so it isn't reported as a failed reschedule.
-        try {
-          await _behavior.deleteScheduledPost!(post.id);
-        } catch (_) {}
-      } else {
-        await _behavior.updateScheduledPost!(post.id, post.draftAt(at));
+      final l10n = context.l10n;
+      final toasts = context.read<AmityToastBloc>();
+      final isFailed = post.status == AmityScheduledPostStatus.failed;
+      final choice = await showPostScheduleSheet(
+        context,
+        theme: widget.theme,
+        current: isFailed ? null : post.scheduledAt,
+        allowPublishNow: false,
+      );
+      final at = choice?.at;
+      if (at == null) return;
+
+      try {
+        if (isFailed) {
+          await _behavior.schedulePost!(post.draftAt(at));
+          // The copy exists now: if the delete fails, the old post just stays
+          // in the list as failed, so it isn't reported as a failed reschedule.
+          try {
+            await _behavior.deleteScheduledPost!(post.id);
+          } catch (_) {}
+        } else {
+          await _behavior.updateScheduledPost!(post.id, post.draftAt(at));
+        }
+        toasts.add(AmityToastShort(
+            message:
+                l10n.scheduled_posts_rescheduled(formatPostScheduleTime(at)),
+            icon: AmityToastIcon.success));
+      } catch (error) {
+        toasts.add(AmityToastShort(
+            message: error is AmityScheduledPostException
+                ? error.message
+                : l10n.scheduled_posts_reschedule_failed,
+            icon: AmityToastIcon.warning));
+      } finally {
+        // Also after a partial failure, so the list shows what really exists.
+        _behavior.notifyChanged();
       }
-      toasts.add(AmityToastShort(
-          message: l10n.scheduled_posts_rescheduled(formatPostScheduleTime(at)),
-          icon: AmityToastIcon.success));
-    } catch (error) {
-      toasts.add(AmityToastShort(
-          message: error is AmityScheduledPostException
-              ? error.message
-              : l10n.scheduled_posts_reschedule_failed,
-          icon: AmityToastIcon.warning));
     } finally {
-      // Also after a partial failure, so the list shows what really exists.
-      _behavior.notifyChanged();
+      if (mounted) setState(() => _rescheduling.remove(post.id));
     }
   }
 
@@ -233,6 +244,7 @@ class _ScheduledPostsListState extends State<_ScheduledPostsList> {
                               ),
                             ),
                           ),
+                          busy: _rescheduling.contains(post.id),
                           onReschedule: () => _reschedule(post),
                           onDelete: () => _confirmDelete(post),
                         ),
@@ -252,6 +264,7 @@ class _ScheduledPostsListState extends State<_ScheduledPostsList> {
                               ),
                             ),
                           ),
+                          busy: _rescheduling.contains(post.id),
                           onReschedule: () => _reschedule(post),
                           onDelete: () => _confirmDelete(post),
                         ),
@@ -287,6 +300,7 @@ class _ScheduledPostCard extends StatelessWidget {
     required this.onEdit,
     required this.onReschedule,
     required this.onDelete,
+    this.busy = false,
   });
 
   final AmityThemeColor theme;
@@ -294,6 +308,9 @@ class _ScheduledPostCard extends StatelessWidget {
   final VoidCallback onEdit;
   final VoidCallback onReschedule;
   final VoidCallback onDelete;
+
+  /// Being rescheduled: the buttons wait until it's done.
+  final bool busy;
 
   @override
   Widget build(BuildContext context) {
@@ -366,7 +383,7 @@ class _ScheduledPostCard extends StatelessWidget {
                 Semantics(
                   identifier: 'scheduled_post_edit',
                   child: TextButton(
-                    onPressed: onEdit,
+                    onPressed: busy ? null : onEdit,
                     child: Text(l10n.general_edit,
                         style: AmityTextStyle.bodyBold(theme.primaryColor)),
                   ),
@@ -374,7 +391,7 @@ class _ScheduledPostCard extends StatelessWidget {
                 Semantics(
                   identifier: 'scheduled_post_reschedule',
                   child: TextButton(
-                    onPressed: onReschedule,
+                    onPressed: busy ? null : onReschedule,
                     child: Text(
                         isFailed
                             ? l10n.scheduled_posts_schedule_again
@@ -385,7 +402,7 @@ class _ScheduledPostCard extends StatelessWidget {
                 Semantics(
                   identifier: 'scheduled_post_delete',
                   child: TextButton(
-                    onPressed: onDelete,
+                    onPressed: busy ? null : onDelete,
                     child: Text(l10n.general_delete,
                         style: AmityTextStyle.body(theme.alertColor)),
                   ),
