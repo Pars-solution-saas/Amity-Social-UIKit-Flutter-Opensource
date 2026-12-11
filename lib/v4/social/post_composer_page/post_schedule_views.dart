@@ -174,8 +174,13 @@ class _PostScheduleSheetState extends State<_PostScheduleSheet> {
   void initState() {
     super.initState();
     // Default to the earliest allowed time, rounded up to the next 5 minutes.
-    final start = widget.current ??
-        _roundUpTo5Minutes(PostScheduleWindow(DateTime.now()).earliest);
+    // A time already in the past (e.g. a failed post) gets the same default,
+    // so the state matches the day the calendar shows.
+    final earliest = PostScheduleWindow(DateTime.now()).earliest;
+    final current = widget.current;
+    final start = current == null || current.isBefore(earliest)
+        ? _roundUpTo5Minutes(earliest)
+        : current;
     _date = DateUtils.dateOnly(start);
     _time = TimeOfDay.fromDateTime(start);
   }
