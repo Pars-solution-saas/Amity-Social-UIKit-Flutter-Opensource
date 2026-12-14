@@ -734,6 +734,168 @@
   "@general_post": {
     "description": "Label for post button"
   },
+  "post_schedule_title": "Publish",
+  "@post_schedule_title": {
+    "description": "Schedule row title and sheet title in the post composer"
+  },
+  "post_schedule_now": "Now",
+  "@post_schedule_now": {
+    "description": "Schedule row value when the post is published right away"
+  },
+  "post_schedule_now_hint": "Published as soon as you post",
+  "@post_schedule_now_hint": {
+    "description": "Schedule row subtitle when publishing right away"
+  },
+  "post_schedule_publish_now": "Publish now",
+  "@post_schedule_publish_now": {
+    "description": "Schedule sheet option to publish right away"
+  },
+  "post_schedule_later": "Schedule",
+  "@post_schedule_later": {
+    "description": "Schedule sheet option, and the composer button when a time is chosen"
+  },
+  "post_schedule_scheduled_for": "Scheduled for",
+  "@post_schedule_scheduled_for": {
+    "description": "Schedule row label above the chosen time"
+  },
+  "post_schedule_change": "Change",
+  "@post_schedule_change": {
+    "description": "Schedule row action when a time is chosen"
+  },
+  "post_schedule_time": "Time",
+  "@post_schedule_time": {
+    "description": "Schedule sheet label for the time field"
+  },
+  "post_schedule_hidden_hint": "The post stays hidden until this time and is then published automatically. Choose at least 5 minutes and at most 3 months ahead.",
+  "@post_schedule_hidden_hint": {
+    "description": "Schedule sheet help text"
+  },
+  "post_schedule_too_soon": "Choose a time at least 5 minutes from now.",
+  "@post_schedule_too_soon": {
+    "description": "Schedule sheet error for a time too close"
+  },
+  "post_schedule_too_late": "Choose a time within 3 months.",
+  "@post_schedule_too_late": {
+    "description": "Schedule sheet error for a time too far ahead"
+  },
+  "post_schedule_loading": "Scheduling",
+  "@post_schedule_loading": {
+    "description": "Loading toast while a post is being scheduled"
+  },
+  "post_schedule_success": "Post scheduled for {time}",
+  "@post_schedule_success": {
+    "description": "Toast after a post is scheduled",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "Tue 1 Dec 2026 \u00b7 07:30"
+      }
+    }
+  },
+  "post_schedule_failed": "Couldn't schedule the post. Please try again.",
+  "@post_schedule_failed": {
+    "description": "Toast when scheduling a post fails"
+  },
+  "scheduled_posts_title": "Scheduled posts",
+  "@scheduled_posts_title": {
+    "description": "Title of the scheduled posts page"
+  },
+  "scheduled_posts_banner_title": "{count, plural, =1{1 scheduled post} other{{count} scheduled posts}}",
+  "@scheduled_posts_banner_title": {
+    "description": "Community page banner with the user's scheduled posts",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scheduled_posts_banner_failed": "{count, plural, =1{1 couldn't be published} other{{count} couldn't be published}}",
+  "@scheduled_posts_banner_failed": {
+    "description": "Banner line for failed scheduled posts",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scheduled_posts_needs_attention": "Needs attention",
+  "@scheduled_posts_needs_attention": {
+    "description": "Section title for failed scheduled posts"
+  },
+  "scheduled_posts_upcoming": "Upcoming",
+  "@scheduled_posts_upcoming": {
+    "description": "Section title for waiting scheduled posts"
+  },
+  "scheduled_posts_status_waiting": "Scheduled",
+  "@scheduled_posts_status_waiting": {
+    "description": "Badge on a waiting scheduled post"
+  },
+  "scheduled_posts_status_failed": "Failed",
+  "@scheduled_posts_status_failed": {
+    "description": "Badge on a failed scheduled post"
+  },
+  "scheduled_posts_failed_hint": "This post couldn't be published.",
+  "@scheduled_posts_failed_hint": {
+    "description": "Shown on a failed scheduled post"
+  },
+  "scheduled_posts_empty": "No scheduled posts",
+  "@scheduled_posts_empty": {
+    "description": "Empty scheduled posts list"
+  },
+  "scheduled_posts_load_failed": "Couldn't load scheduled posts.",
+  "@scheduled_posts_load_failed": {
+    "description": "Scheduled posts list failed to load"
+  },
+  "scheduled_posts_retry": "Try again",
+  "@scheduled_posts_retry": {
+    "description": "Retry loading the scheduled posts list"
+  },
+  "scheduled_posts_delete_title": "Delete scheduled post?",
+  "@scheduled_posts_delete_title": {
+    "description": "Delete confirmation title"
+  },
+  "scheduled_posts_delete_message": "The post won't be published. This can't be undone.",
+  "@scheduled_posts_delete_message": {
+    "description": "Delete confirmation message"
+  },
+  "scheduled_posts_deleted": "Scheduled post deleted",
+  "@scheduled_posts_deleted": {
+    "description": "Toast after deleting a scheduled post"
+  },
+  "scheduled_posts_delete_failed": "Couldn't delete the post. Please try again.",
+  "@scheduled_posts_delete_failed": {
+    "description": "Toast when deleting a scheduled post fails"
+  },
+  "scheduled_posts_change_time": "Change time",
+  "@scheduled_posts_change_time": {
+    "description": "Action on a waiting scheduled post"
+  },
+  "scheduled_posts_schedule_again": "Schedule again",
+  "@scheduled_posts_schedule_again": {
+    "description": "Action on a failed scheduled post"
+  },
+  "scheduled_posts_rescheduled": "Rescheduled for {time}",
+  "@scheduled_posts_rescheduled": {
+    "description": "Toast after changing a scheduled post's time",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "Tue 1 Dec 2026 · 07:30"
+      }
+    }
+  },
+  "scheduled_posts_reschedule_failed": "Couldn't change the time. Please try again.",
+  "@scheduled_posts_reschedule_failed": {
+    "description": "Toast when changing a scheduled post's time fails"
+  },
+  "scheduled_posts_edit_title": "Edit scheduled post",
+  "@scheduled_posts_edit_title": {
+    "description": "Composer title when editing a scheduled post"
+  },
+  "scheduled_posts_updated": "Scheduled post updated",
+  "@scheduled_posts_updated": {
+    "description": "Toast after editing a scheduled post"
+  },
   "general_comments": "Comments",
   "@general_comments": {
     "description": "Label for comments button"

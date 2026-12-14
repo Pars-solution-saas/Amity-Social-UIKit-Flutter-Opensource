@@ -644,6 +644,168 @@
   "@general_post": {
     "description": "Label for post button"
   },
+  "post_schedule_title": "Publicação",
+  "@post_schedule_title": {
+    "description": "Schedule row title and sheet title in the post composer"
+  },
+  "post_schedule_now": "Agora",
+  "@post_schedule_now": {
+    "description": "Schedule row value when the post is published right away"
+  },
+  "post_schedule_now_hint": "Publicado imediatamente",
+  "@post_schedule_now_hint": {
+    "description": "Schedule row subtitle when publishing right away"
+  },
+  "post_schedule_publish_now": "Publicar agora",
+  "@post_schedule_publish_now": {
+    "description": "Schedule sheet option to publish right away"
+  },
+  "post_schedule_later": "Agendar",
+  "@post_schedule_later": {
+    "description": "Schedule sheet option, and the composer button when a time is chosen"
+  },
+  "post_schedule_scheduled_for": "Agendado para",
+  "@post_schedule_scheduled_for": {
+    "description": "Schedule row label above the chosen time"
+  },
+  "post_schedule_change": "Alterar",
+  "@post_schedule_change": {
+    "description": "Schedule row action when a time is chosen"
+  },
+  "post_schedule_time": "Horário",
+  "@post_schedule_time": {
+    "description": "Schedule sheet label for the time field"
+  },
+  "post_schedule_hidden_hint": "A publicação fica oculta até este horário e depois é publicada automaticamente. Escolha pelo menos 5 minutos e no máximo 3 meses de antecedência.",
+  "@post_schedule_hidden_hint": {
+    "description": "Schedule sheet help text"
+  },
+  "post_schedule_too_soon": "Escolha um horário a pelo menos 5 minutos de agora.",
+  "@post_schedule_too_soon": {
+    "description": "Schedule sheet error for a time too close"
+  },
+  "post_schedule_too_late": "Escolha um horário dentro dos próximos 3 meses.",
+  "@post_schedule_too_late": {
+    "description": "Schedule sheet error for a time too far ahead"
+  },
+  "post_schedule_loading": "Agendando",
+  "@post_schedule_loading": {
+    "description": "Loading toast while a post is being scheduled"
+  },
+  "post_schedule_success": "Publicação agendada para {time}",
+  "@post_schedule_success": {
+    "description": "Toast after a post is scheduled",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "Tue 1 Dec 2026 \u00b7 07:30"
+      }
+    }
+  },
+  "post_schedule_failed": "Não foi possível agendar a publicação. Tente novamente.",
+  "@post_schedule_failed": {
+    "description": "Toast when scheduling a post fails"
+  },
+  "scheduled_posts_title": "Publicações agendadas",
+  "@scheduled_posts_title": {
+    "description": "Title of the scheduled posts page"
+  },
+  "scheduled_posts_banner_title": "{count, plural, =1{1 publicação agendada} other{{count} publicações agendadas}}",
+  "@scheduled_posts_banner_title": {
+    "description": "Community page banner with the user's scheduled posts",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scheduled_posts_banner_failed": "{count, plural, =1{1 não pôde ser publicada} other{{count} não puderam ser publicadas}}",
+  "@scheduled_posts_banner_failed": {
+    "description": "Banner line for failed scheduled posts",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scheduled_posts_needs_attention": "Requer atenção",
+  "@scheduled_posts_needs_attention": {
+    "description": "Section title for failed scheduled posts"
+  },
+  "scheduled_posts_upcoming": "Próximas",
+  "@scheduled_posts_upcoming": {
+    "description": "Section title for waiting scheduled posts"
+  },
+  "scheduled_posts_status_waiting": "Agendada",
+  "@scheduled_posts_status_waiting": {
+    "description": "Badge on a waiting scheduled post"
+  },
+  "scheduled_posts_status_failed": "Falhou",
+  "@scheduled_posts_status_failed": {
+    "description": "Badge on a failed scheduled post"
+  },
+  "scheduled_posts_failed_hint": "Não foi possível publicar esta publicação.",
+  "@scheduled_posts_failed_hint": {
+    "description": "Shown on a failed scheduled post"
+  },
+  "scheduled_posts_empty": "Nenhuma publicação agendada",
+  "@scheduled_posts_empty": {
+    "description": "Empty scheduled posts list"
+  },
+  "scheduled_posts_load_failed": "Não foi possível carregar as publicações agendadas.",
+  "@scheduled_posts_load_failed": {
+    "description": "Scheduled posts list failed to load"
+  },
+  "scheduled_posts_retry": "Tentar novamente",
+  "@scheduled_posts_retry": {
+    "description": "Retry loading the scheduled posts list"
+  },
+  "scheduled_posts_delete_title": "Excluir publicação agendada?",
+  "@scheduled_posts_delete_title": {
+    "description": "Delete confirmation title"
+  },
+  "scheduled_posts_delete_message": "A publicação não será publicada. Esta ação não pode ser desfeita.",
+  "@scheduled_posts_delete_message": {
+    "description": "Delete confirmation message"
+  },
+  "scheduled_posts_deleted": "Publicação agendada excluída",
+  "@scheduled_posts_deleted": {
+    "description": "Toast after deleting a scheduled post"
+  },
+  "scheduled_posts_delete_failed": "Não foi possível excluir a publicação. Tente novamente.",
+  "@scheduled_posts_delete_failed": {
+    "description": "Toast when deleting a scheduled post fails"
+  },
+  "scheduled_posts_change_time": "Alterar horário",
+  "@scheduled_posts_change_time": {
+    "description": "Action on a waiting scheduled post"
+  },
+  "scheduled_posts_schedule_again": "Agendar novamente",
+  "@scheduled_posts_schedule_again": {
+    "description": "Action on a failed scheduled post"
+  },
+  "scheduled_posts_rescheduled": "Reagendada para {time}",
+  "@scheduled_posts_rescheduled": {
+    "description": "Toast after changing a scheduled post's time",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "Tue 1 Dec 2026 · 07:30"
+      }
+    }
+  },
+  "scheduled_posts_reschedule_failed": "Não foi possível alterar o horário. Tente novamente.",
+  "@scheduled_posts_reschedule_failed": {
+    "description": "Toast when changing a scheduled post's time fails"
+  },
+  "scheduled_posts_edit_title": "Editar publicação agendada",
+  "@scheduled_posts_edit_title": {
+    "description": "Composer title when editing a scheduled post"
+  },
+  "scheduled_posts_updated": "Publicação agendada atualizada",
+  "@scheduled_posts_updated": {
+    "description": "Toast after editing a scheduled post"
+  },
   "general_comments": "Comentários",
   "@general_comments": {
     "description": "Label for comments button"

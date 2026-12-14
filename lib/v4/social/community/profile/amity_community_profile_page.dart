@@ -15,6 +15,7 @@ import 'package:amity_uikit_beta_service/v4/social/community/profile/component/c
 import 'package:amity_uikit_beta_service/v4/social/community/profile/element/community_cover_view.dart';
 import 'package:amity_uikit_beta_service/v4/social/community/profile/element/community_profile_join_button.dart';
 import 'package:amity_uikit_beta_service/v4/social/community/profile/element/community_profile_pending_post.dart';
+import 'package:amity_uikit_beta_service/v4/social/community/scheduled_posts/community_scheduled_posts_banner.dart';
 import 'package:amity_uikit_beta_service/v4/social/community/profile/element/community_profile_tab.dart';
 import 'package:amity_uikit_beta_service/v4/social/my_community/my_community_component.dart';
 import 'package:amity_uikit_beta_service/v4/social/post_composer_page/post_composer_model.dart';
@@ -251,6 +252,13 @@ class AmityCommunityProfilePage extends NewBasePage {
                           )
                         : Container(),
                   ),
+                  if (state.isJoined)
+                    SliverToBoxAdapter(
+                      child: AmityCommunityScheduledPostsBanner(
+                        theme: theme,
+                        communityId: communityId,
+                      ),
+                    ),
                   SliverToBoxAdapter(
                     child: CommunityProfileTab(
                       selectedIndex: state.selectedIndex,

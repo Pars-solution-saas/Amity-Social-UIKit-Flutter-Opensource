@@ -38,3 +38,13 @@ class PostComposerTextChangeState extends PostComposerState {
   @override
   List<Object> get props => [text];
 }
+
+class PostComposerScheduleState extends PostComposerState {
+  const PostComposerScheduleState({required this.scheduledAt});
+
+  /// Null means publish now.
+  final DateTime? scheduledAt;
+
+  @override
+  List<Object?> get props => [scheduledAt];
+}

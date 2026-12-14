@@ -600,6 +600,141 @@ class AppLocalizationsEs extends AppLocalizations {
   String get general_post => 'Publicar';
 
   @override
+  String get post_schedule_title => 'Publicación';
+
+  @override
+  String get post_schedule_now => 'Ahora';
+
+  @override
+  String get post_schedule_now_hint => 'Se publica de inmediato';
+
+  @override
+  String get post_schedule_publish_now => 'Publicar ahora';
+
+  @override
+  String get post_schedule_later => 'Programar';
+
+  @override
+  String get post_schedule_scheduled_for => 'Programada para';
+
+  @override
+  String get post_schedule_change => 'Cambiar';
+
+  @override
+  String get post_schedule_time => 'Hora';
+
+  @override
+  String get post_schedule_hidden_hint =>
+      'La publicación queda oculta hasta esta hora y luego se publica automáticamente. Elige al menos 5 minutos y como máximo 3 meses de antelación.';
+
+  @override
+  String get post_schedule_too_soon =>
+      'Elige una hora al menos 5 minutos a partir de ahora.';
+
+  @override
+  String get post_schedule_too_late =>
+      'Elige una hora dentro de los próximos 3 meses.';
+
+  @override
+  String get post_schedule_loading => 'Programando';
+
+  @override
+  String post_schedule_success(String time) {
+    return 'Publicación programada para $time';
+  }
+
+  @override
+  String get post_schedule_failed =>
+      'No se pudo programar la publicación. Inténtalo de nuevo.';
+
+  @override
+  String get scheduled_posts_title => 'Publicaciones programadas';
+
+  @override
+  String scheduled_posts_banner_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count publicaciones programadas',
+      one: '1 publicación programada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scheduled_posts_banner_failed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count no se pudieron publicar',
+      one: '1 no se pudo publicar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scheduled_posts_needs_attention => 'Requiere atención';
+
+  @override
+  String get scheduled_posts_upcoming => 'Próximas';
+
+  @override
+  String get scheduled_posts_status_waiting => 'Programada';
+
+  @override
+  String get scheduled_posts_status_failed => 'Fallida';
+
+  @override
+  String get scheduled_posts_failed_hint =>
+      'No se pudo publicar esta publicación.';
+
+  @override
+  String get scheduled_posts_empty => 'No hay publicaciones programadas';
+
+  @override
+  String get scheduled_posts_load_failed =>
+      'No se pudieron cargar las publicaciones programadas.';
+
+  @override
+  String get scheduled_posts_retry => 'Intentar de nuevo';
+
+  @override
+  String get scheduled_posts_delete_title =>
+      '¿Eliminar la publicación programada?';
+
+  @override
+  String get scheduled_posts_delete_message =>
+      'La publicación no se publicará. Esta acción no se puede deshacer.';
+
+  @override
+  String get scheduled_posts_deleted => 'Publicación programada eliminada';
+
+  @override
+  String get scheduled_posts_delete_failed =>
+      'No se pudo eliminar la publicación. Inténtalo de nuevo.';
+
+  @override
+  String get scheduled_posts_change_time => 'Cambiar hora';
+
+  @override
+  String get scheduled_posts_schedule_again => 'Programar de nuevo';
+
+  @override
+  String scheduled_posts_rescheduled(String time) {
+    return 'Reprogramada para $time';
+  }
+
+  @override
+  String get scheduled_posts_reschedule_failed =>
+      'No se pudo cambiar la hora. Inténtalo de nuevo.';
+
+  @override
+  String get scheduled_posts_edit_title => 'Editar publicación programada';
+
+  @override
+  String get scheduled_posts_updated => 'Publicación programada actualizada';
+
+  @override
   String get general_comments => 'Comentarios';
 
   @override
@@ -2429,6 +2564,141 @@ class AppLocalizationsEsCl extends AppLocalizationsEs {
 
   @override
   String get general_post => 'Publicar';
+
+  @override
+  String get post_schedule_title => 'Publicación';
+
+  @override
+  String get post_schedule_now => 'Ahora';
+
+  @override
+  String get post_schedule_now_hint => 'Se publica de inmediato';
+
+  @override
+  String get post_schedule_publish_now => 'Publicar ahora';
+
+  @override
+  String get post_schedule_later => 'Programar';
+
+  @override
+  String get post_schedule_scheduled_for => 'Programada para';
+
+  @override
+  String get post_schedule_change => 'Cambiar';
+
+  @override
+  String get post_schedule_time => 'Hora';
+
+  @override
+  String get post_schedule_hidden_hint =>
+      'La publicación queda oculta hasta esta hora y luego se publica automáticamente. Elige al menos 5 minutos y como máximo 3 meses de antelación.';
+
+  @override
+  String get post_schedule_too_soon =>
+      'Elige una hora al menos 5 minutos a partir de ahora.';
+
+  @override
+  String get post_schedule_too_late =>
+      'Elige una hora dentro de los próximos 3 meses.';
+
+  @override
+  String get post_schedule_loading => 'Programando';
+
+  @override
+  String post_schedule_success(String time) {
+    return 'Publicación programada para $time';
+  }
+
+  @override
+  String get post_schedule_failed =>
+      'No se pudo programar la publicación. Inténtalo de nuevo.';
+
+  @override
+  String get scheduled_posts_title => 'Publicaciones programadas';
+
+  @override
+  String scheduled_posts_banner_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count publicaciones programadas',
+      one: '1 publicación programada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scheduled_posts_banner_failed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count no se pudieron publicar',
+      one: '1 no se pudo publicar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scheduled_posts_needs_attention => 'Requiere atención';
+
+  @override
+  String get scheduled_posts_upcoming => 'Próximas';
+
+  @override
+  String get scheduled_posts_status_waiting => 'Programada';
+
+  @override
+  String get scheduled_posts_status_failed => 'Fallida';
+
+  @override
+  String get scheduled_posts_failed_hint =>
+      'No se pudo publicar esta publicación.';
+
+  @override
+  String get scheduled_posts_empty => 'No hay publicaciones programadas';
+
+  @override
+  String get scheduled_posts_load_failed =>
+      'No se pudieron cargar las publicaciones programadas.';
+
+  @override
+  String get scheduled_posts_retry => 'Intentar de nuevo';
+
+  @override
+  String get scheduled_posts_delete_title =>
+      '¿Eliminar la publicación programada?';
+
+  @override
+  String get scheduled_posts_delete_message =>
+      'La publicación no se publicará. Esta acción no se puede deshacer.';
+
+  @override
+  String get scheduled_posts_deleted => 'Publicación programada eliminada';
+
+  @override
+  String get scheduled_posts_delete_failed =>
+      'No se pudo eliminar la publicación. Inténtalo de nuevo.';
+
+  @override
+  String get scheduled_posts_change_time => 'Cambiar hora';
+
+  @override
+  String get scheduled_posts_schedule_again => 'Programar de nuevo';
+
+  @override
+  String scheduled_posts_rescheduled(String time) {
+    return 'Reprogramada para $time';
+  }
+
+  @override
+  String get scheduled_posts_reschedule_failed =>
+      'No se pudo cambiar la hora. Inténtalo de nuevo.';
+
+  @override
+  String get scheduled_posts_edit_title => 'Editar publicación programada';
+
+  @override
+  String get scheduled_posts_updated => 'Publicación programada actualizada';
 
   @override
   String get general_comments => 'Comentarios';
@@ -4261,6 +4531,141 @@ class AppLocalizationsEsCo extends AppLocalizationsEs {
   String get general_post => 'Publicar';
 
   @override
+  String get post_schedule_title => 'Publicación';
+
+  @override
+  String get post_schedule_now => 'Ahora';
+
+  @override
+  String get post_schedule_now_hint => 'Se publica de inmediato';
+
+  @override
+  String get post_schedule_publish_now => 'Publicar ahora';
+
+  @override
+  String get post_schedule_later => 'Programar';
+
+  @override
+  String get post_schedule_scheduled_for => 'Programada para';
+
+  @override
+  String get post_schedule_change => 'Cambiar';
+
+  @override
+  String get post_schedule_time => 'Hora';
+
+  @override
+  String get post_schedule_hidden_hint =>
+      'La publicación queda oculta hasta esta hora y luego se publica automáticamente. Elige al menos 5 minutos y como máximo 3 meses de antelación.';
+
+  @override
+  String get post_schedule_too_soon =>
+      'Elige una hora al menos 5 minutos a partir de ahora.';
+
+  @override
+  String get post_schedule_too_late =>
+      'Elige una hora dentro de los próximos 3 meses.';
+
+  @override
+  String get post_schedule_loading => 'Programando';
+
+  @override
+  String post_schedule_success(String time) {
+    return 'Publicación programada para $time';
+  }
+
+  @override
+  String get post_schedule_failed =>
+      'No se pudo programar la publicación. Inténtalo de nuevo.';
+
+  @override
+  String get scheduled_posts_title => 'Publicaciones programadas';
+
+  @override
+  String scheduled_posts_banner_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count publicaciones programadas',
+      one: '1 publicación programada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scheduled_posts_banner_failed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count no se pudieron publicar',
+      one: '1 no se pudo publicar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scheduled_posts_needs_attention => 'Requiere atención';
+
+  @override
+  String get scheduled_posts_upcoming => 'Próximas';
+
+  @override
+  String get scheduled_posts_status_waiting => 'Programada';
+
+  @override
+  String get scheduled_posts_status_failed => 'Fallida';
+
+  @override
+  String get scheduled_posts_failed_hint =>
+      'No se pudo publicar esta publicación.';
+
+  @override
+  String get scheduled_posts_empty => 'No hay publicaciones programadas';
+
+  @override
+  String get scheduled_posts_load_failed =>
+      'No se pudieron cargar las publicaciones programadas.';
+
+  @override
+  String get scheduled_posts_retry => 'Intentar de nuevo';
+
+  @override
+  String get scheduled_posts_delete_title =>
+      '¿Eliminar la publicación programada?';
+
+  @override
+  String get scheduled_posts_delete_message =>
+      'La publicación no se publicará. Esta acción no se puede deshacer.';
+
+  @override
+  String get scheduled_posts_deleted => 'Publicación programada eliminada';
+
+  @override
+  String get scheduled_posts_delete_failed =>
+      'No se pudo eliminar la publicación. Inténtalo de nuevo.';
+
+  @override
+  String get scheduled_posts_change_time => 'Cambiar hora';
+
+  @override
+  String get scheduled_posts_schedule_again => 'Programar de nuevo';
+
+  @override
+  String scheduled_posts_rescheduled(String time) {
+    return 'Reprogramada para $time';
+  }
+
+  @override
+  String get scheduled_posts_reschedule_failed =>
+      'No se pudo cambiar la hora. Inténtalo de nuevo.';
+
+  @override
+  String get scheduled_posts_edit_title => 'Editar publicación programada';
+
+  @override
+  String get scheduled_posts_updated => 'Publicación programada actualizada';
+
+  @override
   String get general_comments => 'Comentarios';
 
   @override
@@ -6091,6 +6496,141 @@ class AppLocalizationsEsMx extends AppLocalizationsEs {
   String get general_post => 'Publicar';
 
   @override
+  String get post_schedule_title => 'Publicación';
+
+  @override
+  String get post_schedule_now => 'Ahora';
+
+  @override
+  String get post_schedule_now_hint => 'Se publica de inmediato';
+
+  @override
+  String get post_schedule_publish_now => 'Publicar ahora';
+
+  @override
+  String get post_schedule_later => 'Programar';
+
+  @override
+  String get post_schedule_scheduled_for => 'Programada para';
+
+  @override
+  String get post_schedule_change => 'Cambiar';
+
+  @override
+  String get post_schedule_time => 'Hora';
+
+  @override
+  String get post_schedule_hidden_hint =>
+      'La publicación queda oculta hasta esta hora y luego se publica automáticamente. Elige al menos 5 minutos y como máximo 3 meses de antelación.';
+
+  @override
+  String get post_schedule_too_soon =>
+      'Elige una hora al menos 5 minutos a partir de ahora.';
+
+  @override
+  String get post_schedule_too_late =>
+      'Elige una hora dentro de los próximos 3 meses.';
+
+  @override
+  String get post_schedule_loading => 'Programando';
+
+  @override
+  String post_schedule_success(String time) {
+    return 'Publicación programada para $time';
+  }
+
+  @override
+  String get post_schedule_failed =>
+      'No se pudo programar la publicación. Inténtalo de nuevo.';
+
+  @override
+  String get scheduled_posts_title => 'Publicaciones programadas';
+
+  @override
+  String scheduled_posts_banner_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count publicaciones programadas',
+      one: '1 publicación programada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scheduled_posts_banner_failed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count no se pudieron publicar',
+      one: '1 no se pudo publicar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scheduled_posts_needs_attention => 'Requiere atención';
+
+  @override
+  String get scheduled_posts_upcoming => 'Próximas';
+
+  @override
+  String get scheduled_posts_status_waiting => 'Programada';
+
+  @override
+  String get scheduled_posts_status_failed => 'Fallida';
+
+  @override
+  String get scheduled_posts_failed_hint =>
+      'No se pudo publicar esta publicación.';
+
+  @override
+  String get scheduled_posts_empty => 'No hay publicaciones programadas';
+
+  @override
+  String get scheduled_posts_load_failed =>
+      'No se pudieron cargar las publicaciones programadas.';
+
+  @override
+  String get scheduled_posts_retry => 'Intentar de nuevo';
+
+  @override
+  String get scheduled_posts_delete_title =>
+      '¿Eliminar la publicación programada?';
+
+  @override
+  String get scheduled_posts_delete_message =>
+      'La publicación no se publicará. Esta acción no se puede deshacer.';
+
+  @override
+  String get scheduled_posts_deleted => 'Publicación programada eliminada';
+
+  @override
+  String get scheduled_posts_delete_failed =>
+      'No se pudo eliminar la publicación. Inténtalo de nuevo.';
+
+  @override
+  String get scheduled_posts_change_time => 'Cambiar hora';
+
+  @override
+  String get scheduled_posts_schedule_again => 'Programar de nuevo';
+
+  @override
+  String scheduled_posts_rescheduled(String time) {
+    return 'Reprogramada para $time';
+  }
+
+  @override
+  String get scheduled_posts_reschedule_failed =>
+      'No se pudo cambiar la hora. Inténtalo de nuevo.';
+
+  @override
+  String get scheduled_posts_edit_title => 'Editar publicación programada';
+
+  @override
+  String get scheduled_posts_updated => 'Publicación programada actualizada';
+
+  @override
   String get general_comments => 'Comentarios';
 
   @override
@@ -7919,6 +8459,141 @@ class AppLocalizationsEsPe extends AppLocalizationsEs {
 
   @override
   String get general_post => 'Publicar';
+
+  @override
+  String get post_schedule_title => 'Publicación';
+
+  @override
+  String get post_schedule_now => 'Ahora';
+
+  @override
+  String get post_schedule_now_hint => 'Se publica de inmediato';
+
+  @override
+  String get post_schedule_publish_now => 'Publicar ahora';
+
+  @override
+  String get post_schedule_later => 'Programar';
+
+  @override
+  String get post_schedule_scheduled_for => 'Programada para';
+
+  @override
+  String get post_schedule_change => 'Cambiar';
+
+  @override
+  String get post_schedule_time => 'Hora';
+
+  @override
+  String get post_schedule_hidden_hint =>
+      'La publicación queda oculta hasta esta hora y luego se publica automáticamente. Elige al menos 5 minutos y como máximo 3 meses de antelación.';
+
+  @override
+  String get post_schedule_too_soon =>
+      'Elige una hora al menos 5 minutos a partir de ahora.';
+
+  @override
+  String get post_schedule_too_late =>
+      'Elige una hora dentro de los próximos 3 meses.';
+
+  @override
+  String get post_schedule_loading => 'Programando';
+
+  @override
+  String post_schedule_success(String time) {
+    return 'Publicación programada para $time';
+  }
+
+  @override
+  String get post_schedule_failed =>
+      'No se pudo programar la publicación. Inténtalo de nuevo.';
+
+  @override
+  String get scheduled_posts_title => 'Publicaciones programadas';
+
+  @override
+  String scheduled_posts_banner_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count publicaciones programadas',
+      one: '1 publicación programada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scheduled_posts_banner_failed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count no se pudieron publicar',
+      one: '1 no se pudo publicar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scheduled_posts_needs_attention => 'Requiere atención';
+
+  @override
+  String get scheduled_posts_upcoming => 'Próximas';
+
+  @override
+  String get scheduled_posts_status_waiting => 'Programada';
+
+  @override
+  String get scheduled_posts_status_failed => 'Fallida';
+
+  @override
+  String get scheduled_posts_failed_hint =>
+      'No se pudo publicar esta publicación.';
+
+  @override
+  String get scheduled_posts_empty => 'No hay publicaciones programadas';
+
+  @override
+  String get scheduled_posts_load_failed =>
+      'No se pudieron cargar las publicaciones programadas.';
+
+  @override
+  String get scheduled_posts_retry => 'Intentar de nuevo';
+
+  @override
+  String get scheduled_posts_delete_title =>
+      '¿Eliminar la publicación programada?';
+
+  @override
+  String get scheduled_posts_delete_message =>
+      'La publicación no se publicará. Esta acción no se puede deshacer.';
+
+  @override
+  String get scheduled_posts_deleted => 'Publicación programada eliminada';
+
+  @override
+  String get scheduled_posts_delete_failed =>
+      'No se pudo eliminar la publicación. Inténtalo de nuevo.';
+
+  @override
+  String get scheduled_posts_change_time => 'Cambiar hora';
+
+  @override
+  String get scheduled_posts_schedule_again => 'Programar de nuevo';
+
+  @override
+  String scheduled_posts_rescheduled(String time) {
+    return 'Reprogramada para $time';
+  }
+
+  @override
+  String get scheduled_posts_reschedule_failed =>
+      'No se pudo cambiar la hora. Inténtalo de nuevo.';
+
+  @override
+  String get scheduled_posts_edit_title => 'Editar publicación programada';
+
+  @override
+  String get scheduled_posts_updated => 'Publicación programada actualizada';
 
   @override
   String get general_comments => 'Comentarios';
