@@ -516,10 +516,18 @@ class AmityPostComposerPage extends NewBasePage {
 
     // A time that has become too soon (or a failed post's old one): pick again.
     // Editing a scheduled post never publishes directly, so it needs a time.
+    // An edit of a waiting post may keep its own time even when that is now
+    // close: the backend allows an unchanged time.
     final pickedAt = scheduledAt;
-    if ((pickedAt == null && options.scheduledPost != null) ||
+    final editing = options.scheduledPost;
+    final keepsItsTime = pickedAt != null &&
+        editing != null &&
+        editing.status != AmityScheduledPostStatus.failed &&
+        _sameMinute(pickedAt, editing.scheduledAt);
+    if ((pickedAt == null && editing != null) ||
         (pickedAt != null &&
             canSchedule &&
+            !keepsItsTime &&
             pickedAt.isBefore(PostScheduleWindow(DateTime.now()).earliest))) {
       _pickSchedule(context);
       return;
@@ -701,6 +709,16 @@ class AmityPostComposerPage extends NewBasePage {
     });
   }
 
+  static bool _sameMinute(DateTime a, DateTime b) {
+    final x = a.toLocal();
+    final y = b.toLocal();
+    return x.year == y.year &&
+        x.month == y.month &&
+        x.day == y.day &&
+        x.hour == y.hour &&
+        x.minute == y.minute;
+  }
+
   /// Hands the post to the host's backend instead of publishing it now.
   void _schedulePost(BuildContext context, DateTime at) {
     final l10n = context.l10n;
@@ -783,6 +801,8 @@ class AmityPostComposerPage extends NewBasePage {
     }).onError((error, stackTrace) {
       // Re-enable button on error to allow retry
       isPosting = false;
+      // The toast sits at the bottom: close the keyboard so it isn't hidden behind it.
+      FocusManager.instance.primaryFocus?.unfocus();
       showAfterLoading(
         error is AmityScheduledPostException
             ? error.message
