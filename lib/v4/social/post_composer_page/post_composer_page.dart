@@ -19,6 +19,7 @@ import 'package:amity_uikit_beta_service/v4/utils/CustomBottomSheet/custom_butto
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:amity_uikit_beta_service/v4/utils/amity_dialog.dart';
@@ -188,7 +189,12 @@ class AmityPostComposerPage extends NewBasePage {
               // silently dropping the draft.
               canPop: false,
               onPopInvokedWithResult: (didPop, result) {
-                if (didPop) return;
+                if (didPop) {
+                  // However the composer closes, take the keyboard with it: on
+                  // iOS it could stay open over the rest of the app (PSD-990).
+                  _hideKeyboard();
+                  return;
+                }
                 handleClose(context);
               },
               child: Scaffold(
@@ -196,7 +202,12 @@ class AmityPostComposerPage extends NewBasePage {
               appBar: buildAppBar(context),
               body: Stack(
                 children: [
-                  Column(
+                  // Tapping outside the text field closes the keyboard (PSD-990);
+                  // taps on the field and its buttons still reach them first.
+                  GestureDetector(
+                    behavior: HitTestBehavior.translucent,
+                    onTap: _hideKeyboard,
+                    child: Column(
                     children: [
                       Expanded(
                         child: Padding(
@@ -225,6 +236,7 @@ class AmityPostComposerPage extends NewBasePage {
                         ),
                       ),
                     ],
+                  ),
                   ),
                   // if (options.mode == AmityPostComposerMode.create)
                   CustomBottomSheet(
@@ -268,6 +280,11 @@ class AmityPostComposerPage extends NewBasePage {
         );
       }),
     );
+  }
+
+  static void _hideKeyboard() {
+    FocusManager.instance.primaryFocus?.unfocus();
+    SystemChannels.textInput.invokeMethod<void>('TextInput.hide');
   }
 
   /// Editing a scheduled post: its text, mentions, time and files.
