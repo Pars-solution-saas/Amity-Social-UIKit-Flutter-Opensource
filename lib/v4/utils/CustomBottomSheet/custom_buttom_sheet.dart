@@ -117,7 +117,15 @@ class _CustomBottomSheetState extends State<CustomBottomSheet> {
                   }
                   return true;
                 },
-                child: Container(
+                // While the keyboard is up the sheet is collapsed and, on iPad,
+                // partly behind the keyboard: tapping it closes the keyboard so
+                // every option shows (PSD-990). The options' own taps win.
+                child: GestureDetector(
+                  behavior: HitTestBehavior.translucent,
+                  onTap: isKeyboardVisible
+                      ? () => FocusManager.instance.primaryFocus?.unfocus()
+                      : null,
+                  child: Container(
                   decoration: BoxDecoration(
                     color: theme.backgroundColor,
                     borderRadius:
@@ -174,6 +182,7 @@ class _CustomBottomSheetState extends State<CustomBottomSheet> {
                       ),
                     ],
                   ),
+                ),
                 ),
               );
               },
